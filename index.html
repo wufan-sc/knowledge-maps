@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互式知识地图库 · Knowledge Maps</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --border: #dde3ec;
+    --text: #1c293b;
+    --muted: #526277;
+    --accent: #0f766e;
+    --accent-soft: #e6f6f3;
+    --past: #b45309;
+    --past-soft: #fef3e6;
+    --indigo: #4338ca;
+    --indigo-soft: #eef2ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 20px 64px;
+  }
+  .kicker {
+    font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 8px 0 10px;
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.25;
+  }
+  .lead {
+    margin: 0 0 28px;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin: 0 0 14px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 26px rgba(15, 118, 110, 0.12);
+  }
+  .badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .badge-2d { background: var(--accent-soft); color: var(--accent); }
+  .badge-3d { background: var(--indigo-soft); color: var(--indigo); }
+  .card h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    line-height: 1.35;
+  }
+  .card p {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    color: var(--muted);
+    flex: 1;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .card.card-3d .cta { color: var(--indigo); }
+  footer {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 680px) {
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">KNOWLEDGE MAPS · INTERACTIVE LEARNING</div>
+  <h1>交互式知识地图与 3D 教学模型</h1>
+  <p class="lead">手机、iPad、电脑浏览器打开即可学习，支持二维结构梳理、交互解题导览、三维空间拆解与随堂自测。</p>
+
+  <p class="section-title">小学六年级英语 · 核心语法专题</p>
+  <section class="cards">
+    <a class="card" href="./present-vs-past-simple-map.html">
+      <span class="badge badge-2d">2D 交互知识地图</span>
+      <h2>一般现在时 vs 一般过去时</h2>
+      <p>包含双联动二维关系图、be 动词与实义动词对比、四大句型全表格、28 个高频不规则动词可搜索速查、四步解题法与 6 道互动自测题（支持一键打印 / 存 PDF）。</p>
+      <span class="cta">进入 2D 知识地图 →</span>
+    </a>
+
+    <a class="card card-3d" href="./present-vs-past-simple-3d.html">
+      <span class="badge badge-3d">3D 交互教学模型</span>
+      <h2>英语时态双轨立体解码装置</h2>
+      <p>支持 360° 拖拽旋转、缩放、剖切外罩看内部三单齿轮与不规则核、爆炸分层拆解、5 步聚焦导览，以及“助动词照妖镜还原”和“be 动词专用道”实时动画演示。</p>
+      <span class="cta">进入 3D 教学模型 →</span>
+    </a>
+  </section>
+
+  <footer>
+    源码与可编辑 Markdown 笔记：<a href="./present-vs-past-simple-map.md">present-vs-past-simple-map.md</a> · 托管于 GitHub Pages
+  </footer>
+</main>
+</body>
+</html>
