@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一般现在时 vs 一般过去时 · 小学六年级知识地图</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-soft: #f0f4f8;
+    --border: #dde3ec;
+    --text: #1c293b;
+    --muted: #526277;
+    --accent: #0f766e;
+    --accent-soft: #e6f6f3;
+    --accent-border: #8fd4cb;
+    --past: #b45309;
+    --past-soft: #fef3e6;
+    --past-border: #f3c68f;
+    --warn: #b91c1c;
+    --warn-soft: #fef2f2;
+    --ok: #15803d;
+    --ok-soft: #f0fdf4;
+    --gap-bg: #eef2ff;
+    --gap-text: #3730a3;
+    --gap-border: #a5b4fc;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(28, 41, 59, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    overflow-x: hidden;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px 64px;
+  }
+
+  /* Top Bar */
+  header.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    transition: all 0.16s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: #0d5e58; color: #fff; }
+  .btn-soft {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 28px 0 20px;
+  }
+  .kicker {
+    font: 700 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 42px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  h1 .present-hl { color: var(--accent); }
+  h1 .past-hl { color: var(--past); }
+  .scope-bar {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0 0 18px;
+    max-width: 920px;
+  }
+  .insight-banner {
+    background: var(--surface);
+    border: 1px solid var(--accent-border);
+    border-left: 5px solid var(--accent);
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .insight-banner .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .insight-banner p {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* Blindspots Strip */
+  .blindspots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .blind-card {
+    background: var(--surface);
+    border: 1px dashed var(--gap-border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .blind-card .badge-gap {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gap-text);
+    background: var(--gap-bg);
+    padding: 1px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .blind-card h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .blind-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Badges */
+  .pill-mention {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .pill-gap {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--gap-bg);
+    color: var(--gap-text);
+    border: 1px dashed var(--gap-border);
+  }
+  .pill-present {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .pill-past {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--past-soft);
+    color: var(--past);
+  }
+
+  /* Section Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.35;
+  }
+  .section-num {
+    font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--accent);
+    margin-right: 10px;
+  }
+  .section-sub {
+    margin: 4px 0 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  /* Interactive Map Workspace */
+  .map-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-group {
+    display: inline-flex;
+    background: var(--surface-soft);
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: all 0.16s ease;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch-solid {
+    width: 18px; height: 12px; border-radius: 4px;
+    background: var(--accent-soft); border: 2px solid var(--accent);
+  }
+  .swatch-dashed {
+    width: 18px; height: 12px; border-radius: 4px;
+    background: var(--gap-bg); border: 2px dashed var(--gap-text);
+  }
+  .swatch-active {
+    width: 18px; height: 12px; border-radius: 4px;
+    background: #fef3c7; border: 2px solid #d97706;
+  }
+
+  .map-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .svg-stage {
+    background: #fbfcfe;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .svg-stage svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .mobile-scroll-hint {
+    display: none;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+
+  /* SVG interactive styling */
+  .node-g {
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .node-g:hover .node-box {
+    filter: drop-shadow(0 4px 8px rgba(15, 118, 110, 0.16));
+  }
+  .node-g.dimmed { opacity: 0.28; }
+  .edge-g { transition: opacity 0.2s ease; }
+  .edge-g.dimmed { opacity: 0.16; }
+  .edge-g.highlighted path {
+    stroke: #d97706 !important;
+    stroke-width: 3 !important;
+  }
+  .edge-g.highlighted text {
+    fill: #92400e !important;
+    font-weight: 700;
+  }
+  .node-g.selected .node-box {
+    stroke: #d97706 !important;
+    stroke-width: 3 !important;
+    fill: #fffbeb !important;
+  }
+
+  /* Tour bar */
+  .tour-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+  }
+  .tour-bar.active { display: flex; }
+  .tour-text { font-size: 14.5px; color: #78350f; flex: 1; min-width: 220px; }
+  .tour-text strong { color: #92400e; }
+  .tour-controls { display: flex; gap: 8px; align-items: center; }
+
+  /* Detail panel */
+  .detail-panel {
+    background: #fbfcfe;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    position: sticky;
+    top: 16px;
+  }
+  .detail-panel h3 {
+    margin: 8px 0 6px;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+  .detail-panel p {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+  .detail-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .detail-block h4 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.4px;
+  }
+  .wrong-box {
+    background: var(--warn-soft);
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+  .detail-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .chip-link {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--accent);
+  }
+  .chip-link:hover { background: var(--accent-soft); border-color: var(--accent-border); }
+
+  /* Quick Nav */
+  .quick-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 22px;
+  }
+  .quick-nav a {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .quick-nav a:hover {
+    color: var(--accent);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    text-decoration: none;
+  }
+
+  /* Two-column comparison */
+  .dual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .tense-box {
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+  }
+  .tense-box.present {
+    background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 38%);
+    border-color: var(--accent-border);
+  }
+  .tense-box.past {
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 38%);
+    border-color: var(--past-border);
+  }
+  .tense-box h3 { margin: 0 0 8px; font-size: 19px; }
+  .tense-box ul { margin: 8px 0 12px; padding-left: 20px; }
+  .tense-box li { margin-bottom: 6px; font-size: 15px; }
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .time-chip {
+    font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .present .time-chip { border-color: var(--accent-border); color: #0d5e58; }
+  .past .time-chip { border-color: var(--past-border); color: #92400e; }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 10px;
+  }
+  th, td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--surface-soft);
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  td code, .code-inline {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13.5px;
+    background: #f1f5f9;
+    padding: 1px 6px;
+    border-radius: 5px;
+    color: #0f172a;
+  }
+  .formula {
+    display: inline-block;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .eg {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 2px;
+  }
+  .trap-text {
+    color: var(--warn);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  /* Search / filter for irregular verbs */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .search-input {
+    font: inherit;
+    font-size: 14.5px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    min-width: 220px;
+    flex: 1;
+    max-width: 340px;
+  }
+  .verb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .verb-card {
+    background: #fbfcfe;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .verb-pair {
+    font: 700 15.5px ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--text);
+  }
+  .verb-pair span { color: var(--past); }
+  .verb-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  /* 4-step workflow cards */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .step-card {
+    background: #fbfcfe;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .step-card h3 { margin: 0; font-size: 16.5px; }
+  .step-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .step-check {
+    margin-top: auto;
+    font-size: 13px;
+    background: var(--accent-soft);
+    color: #0d5e58;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  /* Golden formula box */
+  .mantra-box {
+    margin-top: 16px;
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 18px 22px;
+  }
+  .mantra-box h3 { margin: 0 0 6px; font-size: 16px; color: #ccfbf1; }
+  .mantra-box p { margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.75; }
+
+  /* Interactive Quiz */
+  .quiz-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .quiz-item {
+    background: #fbfcfe;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .quiz-q {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+  .quiz-tag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface-soft);
+    color: var(--muted);
+    margin-right: 8px;
+  }
+  .quiz-opts {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .opt-btn {
+    cursor: pointer;
+    font: inherit;
+    font-size: 14.5px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .opt-btn:hover { border-color: var(--accent); }
+  .opt-btn.correct { background: var(--ok-soft); border-color: #4ade80; color: var(--ok); font-weight: 700; }
+  .opt-btn.wrong { background: var(--warn-soft); border-color: #f87171; color: var(--warn); }
+  .quiz-exp {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text);
+  }
+  .quiz-exp.show { display: block; }
+
+  /* Checklist */
+  .checklist {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: #fbfcfe;
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .check-row input {
+    width: 18px;
+    height: 18px;
+    margin-top: 4px;
+    accent-color: var(--accent);
+    flex: none;
+  }
+  .check-row.done {
+    background: var(--ok-soft);
+    border-color: #bbf7d0;
+  }
+  .check-row.done span { color: #166534; }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  progress {
+    flex: 1;
+    max-width: 280px;
+    height: 10px;
+    accent-color: var(--accent);
+  }
+
+  /* Footer / Evidence */
+  .evidence {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .evidence ul { margin: 8px 0 0; padding-left: 20px; }
+
+  /* Mobile / Narrow screen (375px+) */
+  @media (max-width: 900px) {
+    .map-grid { grid-template-columns: 1fr; }
+    .detail-panel { position: static; }
+    .blindspots { grid-template-columns: 1fr; }
+    .dual-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 14px 48px; }
+    .card { padding: 18px 16px; }
+    .tab-group { border-radius: 14px; width: 100%; }
+    .tab-btn { flex: 1 1 auto; text-align: center; }
+    .mobile-scroll-hint { display: block; }
+    .svg-stage svg { min-width: 560px; }
+    .steps-grid { grid-template-columns: 1fr; }
+    table.responsive-table thead { display: none; }
+    table.responsive-table,
+    table.responsive-table tbody,
+    table.responsive-table tr,
+    table.responsive-table td {
+      display: block;
+      width: 100%;
+    }
+    table.responsive-table tr {
+      background: #fbfcfe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    table.responsive-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+    table.responsive-table td:last-child { border-bottom: none; }
+    table.responsive-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+  }
+
+  @media print {
+    header.topbar .top-actions, .quick-nav, .map-toolbar, .tour-bar, .filter-bar { display: none !important; }
+    body { background: #fff; }
+    .card, .insight-banner, .blind-card { box-shadow: none; break-inside: avoid; }
+    .quiz-exp { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">图</div>
+      <span>知识地图 / 小学六年级英语语法</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-primary" id="startTourTop">▶ 一键开始最短导览</button>
+      <button class="btn" onclick="window.print()">打印 / 存 PDF</button>
+    </div>
+  </header>
+
+  <!-- First Screen: Scope + Key Insight + Top Blindspots -->
+  <section class="hero">
+    <div class="kicker">KNOWLEDGE MAP · GRADE 6 ENGLISH · 离线可用</div>
+    <h1><span class="present-hl">一般现在时</span> vs <span class="past-hl">一般过去时</span></h1>
+    <p class="scope-bar">
+      <strong>本次范围与终点：</strong>面向小学六年级复习与提分，覆盖两大时态的本质区别、<strong>be 动词 / 实义动词</strong>双赛道、四大句型全对比、高频动词变化与考场“四步解题法”——让你拿到任何题都能 10 秒定答案、避开高频陷阱。
+    </p>
+
+    <div class="insight-banner">
+      <span class="tag">一句话打通全局</span>
+      <p>时间线索决定“用哪条时间轴”，动词身份（be 动词 / 实义动词）决定“用哪套工具”——只要助动词 <code>do / does / did</code> 一出场，后面的实义动词必须立刻打回原形！</p>
+    </div>
+
+    <div class="blindspots" aria-label="最值得先知道的遗漏与后果">
+      <div class="blind-card">
+        <span class="badge-gap">+ 补齐盲区 1 · 最高频丢分点</span>
+        <h3>先分“be 动词”还是“实义动词”</h3>
+        <p><strong>漏掉后果：</strong>把两套工具混用，写出 <code>Did you was...?</code> 或 <code>He doesn't at home.</code> 这种直接扣分的病句。</p>
+      </div>
+      <div class="blind-card">
+        <span class="badge-gap">+ 补齐盲区 2 · 考频第一陷阱</span>
+        <h3>助动词“照妖镜”：后接动词原形</h3>
+        <p><strong>漏掉后果：</strong>看到昨天就条件反射变过去式，错写成 <code>Did you went?</code> 或 <code>He didn't played.</code></p>
+      </div>
+      <div class="blind-card">
+        <span class="badge-gap">+ 补齐盲区 3 · 拔高题分水岭</span>
+        <h3>没时间标志词也能判时态</h3>
+        <p><strong>漏掉后果：</strong>遇到客观真理（太阳东升西落）或无标志词对话题（看上下文动词），立刻卡壳瞎猜。</p>
+      </div>
+    </div>
+
+    <nav class="quick-nav" aria-label="快速跳转">
+      <a href="#sec-map">01 交互二维关系图</a>
+      <a href="#sec-diff">02 本质区别与标志词</a>
+      <a href="#sec-verbs">03 双赛道与动词变形</a>
+      <a href="#sec-sentences">04 四大句型全对比</a>
+      <a href="#sec-solve">05 四步解题思路</a>
+      <a href="#sec-quiz">06 六年级自测与复核</a>
+    </nav>
+  </section>
+
+  <!-- Section 1: Interactive 2D Diagrams -->
+  <section class="card" id="sec-map">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">01</span>可交互二维关系图：全局结构 &amp; 四步解题流</h2>
+        <p class="section-sub">点击图中任意节点查看白话解释、例句与避坑提示；切换视图可对比“知识板块结构”与“考场解题流程”。</p>
+      </div>
+    </div>
+
+    <div class="map-toolbar">
+      <div class="tab-group" role="tablist" aria-label="切换二维视图">
+        <button class="tab-btn active" data-view="structure" role="tab" aria-selected="true">视图 A：全局结构与双赛道</button>
+        <button class="tab-btn" data-view="flow" role="tab" aria-selected="false">视图 B：四步解题决策流</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-soft" id="btnTour">▶ 跟着例题走一遍导览</button>
+        <button class="btn" id="btnReset">↺ 复位视图</button>
+      </div>
+    </div>
+
+    <div class="tour-bar" id="tourBar" aria-live="polite">
+      <div class="tour-text" id="tourText"></div>
+      <div class="tour-controls">
+        <button class="btn" id="tourPrev">上一步</button>
+        <button class="btn btn-primary" id="tourNext">下一步</button>
+        <button class="btn" id="tourClose">结束</button>
+      </div>
+    </div>
+
+    <div class="legend-row">
+      <span class="legend-item"><span class="swatch-solid"></span>★ 你提到的主题（实线）</span>
+      <span class="legend-item"><span class="swatch-dashed"></span>+ 本次补齐的盲区（虚线）</span>
+      <span class="legend-item"><span class="swatch-active"></span>当前选中 / 导览高亮</span>
+      <span class="legend-item">→ 箭头文字说明流向与条件</span>
+    </div>
+
+    <div class="map-grid">
+      <div class="svg-stage">
+        <p class="mobile-scroll-hint">提示：手机端可左右轻滑查看清晰大图，点击方框看详情。</p>
+        <!-- View A: Domain Structure & Dual-Track Map -->
+        <svg id="svg-structure" viewBox="0 0 760 548" role="img" aria-label="一般现在时与一般过去时全局结构图">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c8ea6"/>
+            </marker>
+            <marker id="arr-hl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+            </marker>
+          </defs>
+
+          <!-- Swimlane / Layer Labels -->
+          <rect x="12" y="10" width="736" height="110" rx="12" fill="#f3f6fa" stroke="#e2e8f0"/>
+          <text x="26" y="32" font-size="12" font-weight="700" fill="#526277">上游输入 · 第一关：判时态（看时间轴）</text>
+
+          <rect x="12" y="142" width="736" height="150" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+          <text x="26" y="164" font-size="12" font-weight="700" fill="#526277">核心分流 · 第二关：分清动词赛道（最易混淆！）</text>
+
+          <rect x="12" y="314" width="736" height="110" rx="12" fill="#f3f6fa" stroke="#e2e8f0"/>
+          <text x="26" y="336" font-size="12" font-weight="700" fill="#526277">下游交付 · 第三关：套用四大句型与解题流程</text>
+
+          <rect x="12" y="446" width="736" height="90" rx="12" fill="#fef2f2" stroke="#fecaca" stroke-dasharray="5 4"/>
+          <text x="26" y="467" font-size="12" font-weight="700" fill="#991b1b">横跨全层安全网 · 第四关：照妖镜复核</text>
+
+          <!-- Edges -->
+          <g class="edge-g" data-from="n-time" data-to="n-be">
+            <path d="M 195 108 L 195 178" stroke="#7c8ea6" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+            <rect x="112" y="122" width="102" height="18" rx="4" fill="#fbfcfe"/>
+            <text x="163" y="135" text-anchor="middle" font-size="11.5" fill="#475569">表“是/在/状态”</text>
+          </g>
+          <g class="edge-g" data-from="n-time" data-to="n-verb">
+            <path d="M 320 108 L 430 178" stroke="#7c8ea6" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+            <rect x="366" y="122" width="76" height="18" rx="4" fill="#fbfcfe"/>
+            <text x="404" y="135" text-anchor="middle" font-size="11.5" fill="#475569">表具体动作</text>
+          </g>
+          <g class="edge-g" data-from="n-context" data-to="n-time">
+            <path d="M 502 76 L 392 76" stroke="#7c8ea6" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#arr)"/>
+            <rect x="398" y="54" width="98" height="17" rx="4" fill="#f3f6fa"/>
+            <text x="447" y="66" text-anchor="middle" font-size="11" fill="#3730a3">无标志词时补判</text>
+          </g>
+          <g class="edge-g" data-from="n-be" data-to="n-sentences">
+            <path d="M 180 278 L 180 348" stroke="#7c8ea6" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+            <rect x="118" y="294" width="114" height="18" rx="4" fill="#fbfcfe"/>
+            <text x="175" y="307" text-anchor="middle" font-size="11.5" fill="#475569">直接提 / 加 not</text>
+          </g>
+          <g class="edge-g" data-from="n-verb" data-to="n-morph">
+            <path d="M 528 228 L 584 228" stroke="#7c8ea6" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+            <rect x="534" y="205" width="44" height="17" rx="4" fill="#f8fafc"/>
+            <text x="556" y="217" text-anchor="middle" font-size="11" fill="#475569">肯定句</text>
+          </g>
+          <g class="edge-g" data-from="n-verb" data-to="n-sentences">
+            <path d="M 426 278 L 310 348" stroke="#7c8ea6" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+            <rect x="322" y="294" width="122" height="18" rx="4" fill="#fbfcfe"/>
+            <text x="383" y="307" text-anchor="middle" font-size="11.5" fill="#475569">否定/疑问请助动词</text>
+          </g>
+          <g class="edge-g" data-from="n-sentences" data-to="n-solve">
+            <path d="M 378 380 L 458 380" stroke="#7c8ea6" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+            <rect x="382" y="357" width="72" height="17" rx="4" fill="#f3f6fa"/>
+            <text x="418" y="369" text-anchor="middle" font-size="11" fill="#475569">串成做题步</text>
+          </g>
+          <g class="edge-g" data-from="n-solve" data-to="n-mirror">
+            <path d="M 596 412 L 596 476" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arr)"/>
+            <rect x="604" y="427" width="72" height="17" rx="4" fill="#fbfcfe"/>
+            <text x="640" y="439" text-anchor="middle" font-size="11" fill="#991b1b">交卷前必查</text>
+          </g>
+
+          <!-- Nodes -->
+          <g class="node-g" data-id="n-time">
+            <rect class="node-box" x="28" y="44" width="360" height="64" rx="11" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+            <text x="42" y="69" font-size="14.5" font-weight="700" fill="#134e4a">★ 本质区别与时间标志词</text>
+            <text x="42" y="92" font-size="12" fill="#334155">一般现在（经常/事实） vs 一般过去（已发生）</text>
+          </g>
+
+          <g class="node-g" data-id="n-context">
+            <rect class="node-box" x="504" y="44" width="228" height="64" rx="11" fill="#eef2ff" stroke="#3730a3" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="518" y="69" font-size="14" font-weight="700" fill="#312e81">+ 无标志词隐性判断</text>
+            <text x="518" y="92" font-size="12" fill="#4338ca">客观真理 / 上下文并列动词</text>
+          </g>
+
+          <g class="node-g" data-id="n-be">
+            <rect class="node-box" x="28" y="180" width="276" height="98" rx="11" fill="#eef2ff" stroke="#3730a3" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="42" y="205" font-size="14.5" font-weight="700" fill="#312e81">+ 赛道 A：be 动词（大力士）</text>
+            <text x="42" y="229" font-size="12.5" fill="#1e293b">现在：am / is / are ｜ 过去：was / were</text>
+            <text x="42" y="253" font-size="12" fill="#4338ca">自己变否定/疑问，绝不请 do/does/did！</text>
+          </g>
+
+          <g class="node-g" data-id="n-verb">
+            <rect class="node-box" x="330" y="180" width="198" height="98" rx="11" fill="#eef2ff" stroke="#3730a3" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="344" y="205" font-size="14.5" font-weight="700" fill="#312e81">+ 赛道 B：实义动词</text>
+            <text x="344" y="229" font-size="12.5" fill="#1e293b">动作词：play / go / eat</text>
+            <text x="344" y="253" font-size="12" fill="#4338ca">否定/疑问必请 do/does/did</text>
+          </g>
+
+          <g class="node-g" data-id="n-morph">
+            <rect class="node-box" x="586" y="180" width="146" height="98" rx="11" fill="#eef2ff" stroke="#3730a3" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="598" y="205" font-size="13.5" font-weight="700" fill="#312e81">+ 动词变形规则</text>
+            <text x="598" y="229" font-size="12" fill="#1e293b">现在：三单 +s/-es</text>
+            <text x="598" y="253" font-size="12" fill="#b45309">过去：+ed / 不规则</text>
+          </g>
+
+          <g class="node-g" data-id="n-sentences">
+            <rect class="node-box" x="28" y="348" width="350" height="64" rx="11" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+            <text x="42" y="373" font-size="14.5" font-weight="700" fill="#134e4a">★ 四大句型全对比</text>
+            <text x="42" y="396" font-size="12" fill="#334155">肯定句 · 否定句 · 一般疑问句（含答句）· 特殊疑问句</text>
+          </g>
+
+          <g class="node-g" data-id="n-solve">
+            <rect class="node-box" x="460" y="348" width="272" height="64" rx="11" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+            <text x="474" y="373" font-size="14.5" font-weight="700" fill="#134e4a">★ 小学六年级四步解题法</text>
+            <text x="474" y="396" font-size="12" fill="#334155">圈线索 → 分赛道 → 定句型 → 照妖镜</text>
+          </g>
+
+          <g class="node-g" data-id="n-mirror">
+            <rect class="node-box" x="28" y="478" width="704" height="44" rx="9" fill="#ffffff" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="46" y="505" font-size="13.5" font-weight="700" fill="#991b1b">+ 助动词“照妖镜”铁律：does / doesn't / did / didn't 后面的实义动词，100% 变回原形！</text>
+          </g>
+        </svg>
+
+        <!-- View B: 4-Step Problem Solving Flow -->
+        <svg id="svg-flow" viewBox="0 0 760 544" style="display:none;" role="img" aria-label="小学六年级四步解题决策流程图">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c8ea6"/>
+            </marker>
+          </defs>
+
+          <!-- Flow Edges -->
+          <g class="edge-g" data-from="f-step1" data-to="f-present">
+            <path d="M 270 84 L 185 148" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+            <rect x="64" y="103" width="166" height="20" rx="5" fill="#fbfcfe" stroke="#e2e8f0"/>
+            <text x="147" y="117" text-anchor="middle" font-size="11.5" fill="#0f766e" font-weight="600">every day / always / 真理</text>
+          </g>
+          <g class="edge-g" data-from="f-step1" data-to="f-past">
+            <path d="M 490 84 L 575 148" stroke="#b45309" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+            <rect x="528" y="103" width="162" height="20" rx="5" fill="#fbfcfe" stroke="#e2e8f0"/>
+            <text x="609" y="117" text-anchor="middle" font-size="11.5" fill="#b45309" font-weight="600">yesterday / last / ago</text>
+          </g>
+          <g class="edge-g" data-from="f-present" data-to="f-step2">
+            <path d="M 190 206 L 315 244" stroke="#7c8ea6" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+          </g>
+          <g class="edge-g" data-from="f-past" data-to="f-step2">
+            <path d="M 570 206 L 445 244" stroke="#7c8ea6" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+          </g>
+          <g class="edge-g" data-from="f-step2" data-to="f-be-rule">
+            <path d="M 285 302 L 190 354" stroke="#3730a3" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+            <rect x="132" y="316" width="84" height="19" rx="5" fill="#fbfcfe" stroke="#e2e8f0"/>
+            <text x="174" y="330" text-anchor="middle" font-size="11.5" fill="#3730a3" font-weight="600">是 be 动词</text>
+          </g>
+          <g class="edge-g" data-from="f-step2" data-to="f-verb-rule">
+            <path d="M 475 302 L 570 354" stroke="#3730a3" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+            <rect x="542" y="316" width="84" height="19" rx="5" fill="#fbfcfe" stroke="#e2e8f0"/>
+            <text x="584" y="330" text-anchor="middle" font-size="11.5" fill="#3730a3" font-weight="600">是实义动词</text>
+          </g>
+          <g class="edge-g" data-from="f-be-rule" data-to="f-step4">
+            <path d="M 210 426 L 315 470" stroke="#7c8ea6" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+          </g>
+          <g class="edge-g" data-from="f-verb-rule" data-to="f-step4">
+            <path d="M 550 426 L 445 470" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#arr2)"/>
+            <rect x="518" y="434" width="112" height="19" rx="5" fill="#fef2f2" stroke="#fecaca"/>
+            <text x="574" y="448" text-anchor="middle" font-size="11.5" fill="#991b1b" font-weight="600">必须过照妖镜！</text>
+          </g>
+
+          <!-- Flow Nodes -->
+          <g class="node-g" data-id="f-step1">
+            <rect class="node-box" x="190" y="18" width="380" height="66" rx="12" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+            <text x="208" y="45" font-size="15" font-weight="700" fill="#134e4a">★ Step 1：圈线索，定时态</text>
+            <text x="208" y="68" font-size="12" fill="#334155">先圈时间标志词；没有标志词就看常识真理或上下文动词</text>
+          </g>
+
+          <g class="node-g" data-id="f-present">
+            <rect class="node-box" x="38" y="150" width="294" height="56" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="54" y="174" font-size="14" font-weight="700" fill="#0f766e">锁定：一般现在时</text>
+            <text x="54" y="195" font-size="12" fill="#334155">立刻警觉：主语是不是第三人称单数？</text>
+          </g>
+
+          <g class="node-g" data-id="f-past">
+            <rect class="node-box" x="428" y="150" width="294" height="56" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+            <text x="444" y="174" font-size="14" font-weight="700" fill="#b45309">锁定：一般过去时</text>
+            <text x="444" y="195" font-size="12" fill="#334155">所有人称统一：查规则 +ed 还是不规则？</text>
+          </g>
+
+          <g class="node-g" data-id="f-step2">
+            <rect class="node-box" x="200" y="246" width="360" height="56" rx="12" fill="#eef2ff" stroke="#3730a3" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="218" y="270" font-size="14.5" font-weight="700" fill="#312e81">+ Step 2：看动词身份（赛道分流）</text>
+            <text x="218" y="291" font-size="12" fill="#4338ca">句子核心是 be 动词，还是具体动作（实义动词）？</text>
+          </g>
+
+          <g class="node-g" data-id="f-be-rule">
+            <rect class="node-box" x="28" y="356" width="314" height="70" rx="10" fill="#eef2ff" stroke="#3730a3" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="44" y="380" font-size="14" font-weight="700" fill="#312e81">Step 3A：be 动词自己干活</text>
+            <text x="44" y="400" font-size="12" fill="#334155">否定加 not；疑问提前；答句 Were you → I was</text>
+            <text x="44" y="418" font-size="11.5" fill="#991b1b">禁区：绝对不能出现 do / does / did</text>
+          </g>
+
+          <g class="node-g" data-id="f-verb-rule">
+            <rect class="node-box" x="418" y="356" width="314" height="70" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+            <text x="434" y="380" font-size="14" font-weight="700" fill="#134e4a">★ Step 3B：实义动词按句型变</text>
+            <text x="434" y="400" font-size="12" fill="#334155">肯定句：变三单或过去式</text>
+            <text x="434" y="418" font-size="12" fill="#334155">否定/疑问：请 do/does/did + 动词原形</text>
+          </g>
+
+          <g class="node-g" data-id="f-step4">
+            <rect class="node-box" x="108" y="472" width="544" height="58" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="126" y="497" font-size="14.5" font-weight="700" fill="#991b1b">+ Step 4：照妖镜 3 秒复核（交卷前最后检查）</text>
+            <text x="126" y="518" font-size="12" fill="#7f1d1d">① 助动词后还原了吗？ ② 问答一致吗？ ③ 大小写 / 标点 / some→any 改了吗？</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Synchronized Detail Panel -->
+      <aside class="detail-panel" id="detailPanel" aria-live="polite">
+        <span class="pill-mention" id="dpBadge">★ 已提到</span>
+        <h3 id="dpTitle">点击左侧任意节点查看详情</h3>
+        <p id="dpDesc">默认显示全局主干。点击图中任意方框，可以高亮它的上下游连接，并查看六年级白话解释、例句和常见错句。</p>
+        <div class="detail-block">
+          <h4>关键关系与例子</h4>
+          <div id="dpExample">试试点击「+ 赛道 A：be 动词」或点上方「▶ 跟着例题走一遍导览」。</div>
+        </div>
+        <div class="wrong-box" id="dpTrap">
+          <strong>高频陷阱：</strong>不要跳过“分动词赛道”直接背句型，否则很容易把 <code>was/were</code> 和 <code>did</code> 混在一起。
+        </div>
+        <div class="detail-links" id="dpLinks"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Section 2: Core Difference & Time Markers -->
+  <section class="card" id="sec-diff">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">02</span>第一关：本质区别与时间标志词</h2>
+        <p class="section-sub">先确定时间轴坐标，再动手写动词；没有时间词时用“真理 + 上下文”补判。</p>
+      </div>
+      <span class="pill-mention">★ 已提到 + 补齐隐性语境</span>
+    </div>
+
+    <div class="dual-grid">
+      <div class="tense-box present">
+        <h3><span class="pill-present">一般现在时</span> 经常做 · 现在状态 · 客观真理</h3>
+        <ul>
+          <li><strong>日常习惯/规律：</strong><code>I go to school by bike every day.</code></li>
+          <li><strong>当前状态/特征：</strong><code>She is a Grade 6 student.</code></li>
+          <li><strong>客观真理/常识：</strong><code>The sun rises in the east.</code>（永不过时）</li>
+        </ul>
+        <strong>高频时间标志词（圈出来！）：</strong>
+        <div class="tag-cloud">
+          <span class="time-chip">every day / week</span>
+          <span class="time-chip">always</span>
+          <span class="time-chip">usually</span>
+          <span class="time-chip">often</span>
+          <span class="time-chip">sometimes</span>
+          <span class="time-chip">never</span>
+          <span class="time-chip">on Sundays</span>
+          <span class="time-chip">in the morning</span>
+        </div>
+      </div>
+
+      <div class="tense-box past">
+        <h3><span class="pill-past">一般过去时</span> 过去发生 · 已经结束</h3>
+        <ul>
+          <li><strong>过去具体动作：</strong><code>I went to the zoo yesterday.</code></li>
+          <li><strong>过去存在状态：</strong><code>He was short two years ago.</code></li>
+          <li><strong>过去连贯动作：</strong><code>She got up and washed her face.</code></li>
+        </ul>
+        <strong>高频时间标志词（圈出来！）：</strong>
+        <div class="tag-cloud">
+          <span class="time-chip">yesterday</span>
+          <span class="time-chip">last night / week</span>
+          <span class="time-chip">last weekend / year</span>
+          <span class="time-chip">... ago</span>
+          <span class="time-chip">just now</span>
+          <span class="time-chip">in 2022</span>
+          <span class="time-chip">this morning（已过）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-block" style="margin-top:16px; border-style:dashed; border-color:var(--gap-border); background:#f8f9ff;">
+      <h4 style="color:var(--gap-text);">+ 盲区补齐：句子里没有时间标志词怎么办？（满足条件再看）</h4>
+      <p style="margin:0; font-size:14.5px;">
+        ① <strong>看是不是常识/自然规律</strong> → 一律用一般现在时（例：<code>Water boils at 100°C.</code>）。<br>
+        ② <strong>看前后句或对话里的其他动词</strong> → 如果上句或并列动词是过去式，本句动作也在同一过去情境中，就用一般过去时（例：<code>He opened the box and found a cat.</code>；<code>—Where is Mike? —He went to the library.</code>）。
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 3: Dual Tracks & Verb Morphology -->
+  <section class="card" id="sec-verbs">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">03</span>第二关：两条动词赛道 &amp; 动词变形规则</h2>
+        <p class="section-sub">六年级做题前必须分清“be 动词”和“实义动词”，并熟记三单/过去式变化规则与高频不规则动词。</p>
+      </div>
+      <span class="pill-gap">+ 补齐核心盲区</span>
+    </div>
+
+    <div class="dual-grid" style="margin-bottom:18px;">
+      <div class="detail-block" style="margin-top:0; border-color:var(--gap-border);">
+        <h4 style="color:var(--gap-text);">赛道 A · be 动词（表示“是 / 在 / 某种状态”）</h4>
+        <p style="margin:4px 0 8px;"><strong>现在：</strong><code>am / is / are</code>　｜　<strong>过去：</strong><code>was / were</code></p>
+        <p style="margin:0; color:var(--muted); font-size:14px;">be 动词是“大力士”：变否定直接加 <code>not</code>，变疑问直接提到句首，<strong>永远不借用 <code>do / does / did</code></strong>。</p>
+      </div>
+      <div class="detail-block" style="margin-top:0; border-color:var(--accent-border);">
+        <h4 style="color:var(--accent);">赛道 B · 实义动词（具体动作：play / go / eat）</h4>
+        <p style="margin:4px 0 8px;"><strong>现在肯定：</strong>非三单原形 / 三单 <code>+s,-es</code>　｜　<strong>过去肯定：</strong>全部用过去式</p>
+        <p style="margin:0; color:var(--muted); font-size:14px;">变否定或疑问必须请助动词 <code>do / does / did</code> 帮忙，且<strong>助动词一出现，后面的实义动词立刻打回原形</strong>。</p>
+      </div>
+    </div>
+
+    <h3 style="margin:16px 0 6px; font-size:17px;">规则变化对比表（三单 vs 过去式）</h3>
+    <div class="table-wrap">
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th>变化类型</th>
+            <th>一般现在时 · 第三人称单数</th>
+            <th>一般过去时 · 规则动词</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="变化类型"><strong>1. 一般情况</strong></td>
+            <td data-label="一般现在时·三单">直接加 <code>-s</code>：<code>play → plays</code>, <code>read → reads</code></td>
+            <td data-label="一般过去时·规则">直接加 <code>-ed</code>：<code>play → played</code>, <code>watch → watched</code></td>
+          </tr>
+          <tr>
+            <td data-label="变化类型"><strong>2. 特殊词尾</strong></td>
+            <td data-label="一般现在时·三单">以 <code>s, x, ch, sh, o</code> 结尾加 <code>-es</code>：<code>watch → watches</code>, <code>go → goes</code>, <code>do → does</code></td>
+            <td data-label="一般过去时·规则">以不发音的 <code>e</code> 结尾直接加 <code>-d</code>：<code>like → liked</code>, <code>live → lived</code>, <code>dance → danced</code></td>
+          </tr>
+          <tr>
+            <td data-label="变化类型"><strong>3. 辅音字母 + y</strong></td>
+            <td data-label="一般现在时·三单">变 <code>y</code> 为 <code>i</code> 加 <code>-es</code>：<code>study → studies</code>, <code>fly → flies</code>（<code>play</code> 是元音+y，直接加 s）</td>
+            <td data-label="一般过去时·规则">变 <code>y</code> 为 <code>i</code> 加 <code>-ed</code>：<code>study → studied</code>, <code>cry → cried</code>（<code>play → played</code>）</td>
+          </tr>
+          <tr>
+            <td data-label="变化类型"><strong>4. 重读闭音节</strong></td>
+            <td data-label="一般现在时·三单">无双写规则</td>
+            <td data-label="一般过去时·规则">辅元辅结尾双写尾字母加 <code>-ed</code>：<code>stop → stopped</code>, <code>plan → planned</code></td>
+          </tr>
+          <tr>
+            <td data-label="变化类型"><strong>5. 特殊不规则</strong></td>
+            <td data-label="一般现在时·三单">高频唯一特殊：<code>have → has</code></td>
+            <td data-label="一般过去时·规则">需单独背诵高频不规则动词（下方可按组检索）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:22px 0 6px; font-size:17px;">小学六年级高频不规则动词速查（28 个必背核心词）</h3>
+    <div class="filter-bar">
+      <div class="tab-group" id="verbGroupTabs">
+        <button class="tab-btn active" data-group="all">全部 (28)</button>
+        <button class="tab-btn" data-group="core">天天考核心</button>
+        <button class="tab-btn" data-group="aa">A-A 同形</button>
+        <button class="tab-btn" data-group="vowel">元音变 a/o</button>
+        <button class="tab-btn" data-group="t">变 -t / -ought</button>
+      </div>
+      <input class="search-input" id="verbSearch" type="search" placeholder="输入英文或中文筛选，如 go / 吃..." aria-label="筛选不规则动词">
+    </div>
+    <div class="verb-grid" id="verbGrid"></div>
+  </section>
+
+  <!-- Section 4: Sentence Type Comparison Matrix -->
+  <section class="card" id="sec-sentences">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">04</span>第三关：四大句型全方位对比</h2>
+        <p class="section-sub">点击切换“实义动词句型”与“be 动词句型”，所有例句均控制在小学六年级词汇范围内。</p>
+      </div>
+      <span class="pill-mention">★ 已提到</span>
+    </div>
+
+    <div class="tab-group" id="sentenceTabs" role="tablist" aria-label="切换动词赛道句型表">
+      <button class="tab-btn active" data-track="action" role="tab" aria-selected="true">赛道 B：实义动词（重点）</button>
+      <button class="tab-btn" data-track="be" role="tab" aria-selected="false">赛道 A：be 动词</button>
+      <button class="tab-btn" data-track="both" role="tab" aria-selected="false">同时展开对比</button>
+    </div>
+
+    <div id="table-action" style="margin-top:14px;">
+      <h3 style="margin:0 0 6px; font-size:16.5px;">赛道 B：实义动词四大句型对照（含三单区分）</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>句型</th>
+              <th>一般现在时（非三单）</th>
+              <th>一般现在时（第三人称单数）</th>
+              <th>一般过去时（所有人称通用）</th>
+              <th>六年级必防陷阱</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="句型"><strong>肯定句</strong></td>
+              <td data-label="一般现在（非三单）">
+                <span class="formula">主语 + 动词原形</span>
+                <span class="eg">I <code>play</code> football every day.</span>
+              </td>
+              <td data-label="一般现在（三单）">
+                <span class="formula">主语 + 动词三单</span>
+                <span class="eg">He <code>plays</code> football every day.</span>
+              </td>
+              <td data-label="一般过去（通用）">
+                <span class="formula">主语 + 动词过去式</span>
+                <span class="eg">He <code>played</code> football yesterday.</span>
+                <span class="eg">He <code>went</code> to the park yesterday.</span>
+              </td>
+              <td data-label="必防陷阱"><span class="trap-text">三单忘加 -s；不规则词错加 -ed（误：goed）</span></td>
+            </tr>
+            <tr>
+              <td data-label="句型"><strong>否定句</strong></td>
+              <td data-label="一般现在（非三单）">
+                <span class="formula">主语 + don't + 动原</span>
+                <span class="eg">I <code>don't play</code> football.</span>
+              </td>
+              <td data-label="一般现在（三单）">
+                <span class="formula">主语 + doesn't + 动原</span>
+                <span class="eg">He <code>doesn't play</code> football.</span>
+              </td>
+              <td data-label="一般过去（通用）">
+                <span class="formula">主语 + didn't + 动原</span>
+                <span class="eg">He <code>didn't play</code> yesterday.</span>
+                <span class="eg">He <code>didn't go</code> to the park.</span>
+              </td>
+              <td data-label="必防陷阱"><span class="trap-text">照妖镜！误：doesn't plays / didn't went</span></td>
+            </tr>
+            <tr>
+              <td data-label="句型"><strong>一般疑问句<br>及回答</strong></td>
+              <td data-label="一般现在（非三单）">
+                <span class="formula">Do + 主语 + 动原?</span>
+                <span class="eg"><code>Do</code> you <code>play</code> football?</span>
+                <span class="eg">答：Yes, I do. / No, I don't.</span>
+              </td>
+              <td data-label="一般现在（三单）">
+                <span class="formula">Does + 主语 + 动原?</span>
+                <span class="eg"><code>Does</code> he <code>play</code> football?</span>
+                <span class="eg">答：Yes, he does. / No, he doesn't.</span>
+              </td>
+              <td data-label="一般过去（通用）">
+                <span class="formula">Did + 主语 + 动原?</span>
+                <span class="eg"><code>Did</code> he <code>go</code> to the park?</span>
+                <span class="eg">答：Yes, he did. / No, he didn't.</span>
+              </td>
+              <td data-label="必防陷阱"><span class="trap-text">误：Did he went?；问答助动词前后不统一</span></td>
+            </tr>
+            <tr>
+              <td data-label="句型"><strong>特殊疑问句</strong></td>
+              <td data-label="一般现在（非三单）">
+                <span class="formula">疑问词 + do + 主语 + 动原?</span>
+                <span class="eg">What <code>do</code> you <code>do</code> on Sundays?</span>
+              </td>
+              <td data-label="一般现在（三单）">
+                <span class="formula">疑问词 + does + 主语 + 动原?</span>
+                <span class="eg">Where <code>does</code> he <code>go</code> every week?</span>
+              </td>
+              <td data-label="一般过去（通用）">
+                <span class="formula">疑问词 + did + 主语 + 动原?</span>
+                <span class="eg">Where <code>did</code> he <code>go</code> yesterday?</span>
+              </td>
+              <td data-label="必防陷阱"><span class="trap-text">漏助动词（误：Where you went?）；特例：对主语提问不加助动词（Who went...?）</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="table-be" style="display:none; margin-top:18px;">
+      <h3 style="margin:0 0 6px; font-size:16.5px;">赛道 A：be 动词四大句型对照（绝对不借用 do / does / did）</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>句型</th>
+              <th>一般现在时（am / is / are）</th>
+              <th>一般过去时（was / were）</th>
+              <th>六年级必防陷阱</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="句型"><strong>肯定句</strong></td>
+              <td data-label="一般现在时">
+                <span class="formula">主语 + am / is / are</span>
+                <span class="eg">I <code>am</code> at home. / He <code>is</code> happy. / They <code>are</code> busy.</span>
+              </td>
+              <td data-label="一般过去时">
+                <span class="formula">主语 + was / were</span>
+                <span class="eg">I <code>was</code> at home. / He <code>was</code> happy. / They <code>were</code> busy.</span>
+              </td>
+              <td data-label="必防陷阱"><span class="trap-text">you 不管单复数，过去式一律用 were！</span></td>
+            </tr>
+            <tr>
+              <td data-label="句型"><strong>否定句</strong></td>
+              <td data-label="一般现在时">
+                <span class="formula">主语 + am not / isn't / aren't</span>
+                <span class="eg">He <code>isn't</code> at home today.</span>
+              </td>
+              <td data-label="一般过去时">
+                <span class="formula">主语 + wasn't / weren't</span>
+                <span class="eg">He <code>wasn't</code> at home yesterday.</span>
+              </td>
+              <td data-label="必防陷阱"><span class="trap-text">禁止加 didn't！误：He didn't at home.</span></td>
+            </tr>
+            <tr>
+              <td data-label="句型"><strong>一般疑问句<br>及回答</strong></td>
+              <td data-label="一般现在时">
+                <span class="formula">Am / Is / Are + 主语...?</span>
+                <span class="eg"><code>Are</code> you at home? —Yes, I <code>am</code>.</span>
+              </td>
+              <td data-label="一般过去时">
+                <span class="formula">Was / Were + 主语...?</span>
+                <span class="eg"><code>Were</code> you at home? —Yes, I <code>was</code>. / No, I <code>wasn't</code>.</span>
+              </td>
+              <td data-label="必防陷阱"><span class="trap-text">Were you...? 回答主语变成 I，动词必须变 was！</span></td>
+            </tr>
+            <tr>
+              <td data-label="句型"><strong>特殊疑问句</strong></td>
+              <td data-label="一般现在时">
+                <span class="formula">疑问词 + am / is / are + 主语?</span>
+                <span class="eg">Where <code>is</code> your schoolbag?</span>
+              </td>
+              <td data-label="一般过去时">
+                <span class="formula">疑问词 + was / were + 主语?</span>
+                <span class="eg">Where <code>was</code> your schoolbag just now?</span>
+              </td>
+              <td data-label="必防陷阱"><span class="trap-text">直接提 was/were，切勿多余加 did</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mantra-box">
+      <h3>句型转换万能口诀（考前 10 秒默念）</h3>
+      <p>一找 be，二找情（<code>can</code>），两样都没有，就请 <code>do / does / did</code> 来帮忙；<br>
+      助动词一出现，后面动词快还原；<code>some</code> 变 <code>any</code>，第一人称变第二人称，句号变问号！</p>
+    </div>
+  </section>
+
+  <!-- Section 5: 4-Step Problem Solving Workflow -->
+  <section class="card" id="sec-solve">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">05</span>第四关：小学六年级“四步解题法”</h2>
+        <p class="section-sub">选择、填空、句型转换全通用——每一步都有明确的检查动作和完成标准。</p>
+      </div>
+      <span class="pill-mention">★ 已提到</span>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h3>圈线索，定时态</h3>
+        <p>先扫句首句尾，拿笔圈出时间标志词（如 <code>every day</code> / <code>yesterday</code>）；没有标志词再看常识真理或上下文动词。</p>
+        <div class="step-check">完成标志：在题旁标出 [现在] 或 [过去]</div>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h3>看动词，分赛道</h3>
+        <p>看句子核心是 <code>be</code> 动词还是实义动词。看到 <code>be</code> 就锁死 <code>am/is/are/was/were</code>，绝不碰助动词。</p>
+        <div class="step-check">完成标志：明确选定 A(be) 或 B(实义)</div>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h3>看句型，套公式</h3>
+        <p>看句尾标点和 <code>not</code>：肯定句查“三单”或“过去式（先查不规则！）”；否定/疑问句实义动词请出 <code>do/does/did</code>。</p>
+        <div class="step-check">完成标志：写出完整谓语结构</div>
+      </div>
+      <div class="step-card">
+        <span class="step-num">4</span>
+        <h3>照妖镜 3 秒复核</h3>
+        <p>查 3 件事：① <code>does/doesn't/did/didn't</code> 后动词还原了吗？② <code>Were you?</code> 回答 <code>I was</code> 了吗？③ 大小写、<code>some→any</code> 改了吗？</p>
+        <div class="step-check">完成标志：零陷阱确认，放心填答</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Interactive Quiz & Checklist -->
+  <section class="card" id="sec-quiz">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">06</span>六年级实战自测 &amp; 掌握度复核清单</h2>
+        <p class="section-sub">点击选项或“核对答案”，立即查看每道题的“四步解题拆解”与错因提醒。</p>
+      </div>
+      <span class="pill-gap">+ 实战检验</span>
+    </div>
+
+    <div class="quiz-list" id="quizList"></div>
+
+    <h3 style="margin:26px 0 6px; font-size:18px;">掌握度自查清单（点击勾选跟踪进度）</h3>
+    <div class="progress-wrap">
+      <span id="progressText">已完成 0 / 6 项</span>
+      <progress id="progressBar" value="0" max="6" aria-label="掌握度进度"></progress>
+    </div>
+    <div class="checklist" id="checklist">
+      <label class="check-row"><input type="checkbox"><span>能不看提示，说出一般现在时和一般过去时各 4 个高频时间标志词</span></label>
+      <label class="check-row"><input type="checkbox"><span>拿到题目先分清“be 动词赛道”还是“实义动词赛道”，绝不混用 <code>was/were</code> 和 <code>did</code></span></label>
+      <label class="check-row"><input type="checkbox"><span>牢记“照妖镜”铁律：<code>does / doesn't / did / didn't</code> 后面动词 100% 变回原形</span></label>
+      <label class="check-row"><input type="checkbox"><span>能熟练默写高频不规则动词过去式（如 <code>go→went, do→did, eat→ate, buy→bought, see→saw</code>）</span></label>
+      <label class="check-row"><input type="checkbox"><span>知道 <code>Were you...?</code> 回答第一人称 <code>I</code> 时要用 <code>Yes, I was. / No, I wasn't.</code></span></label>
+      <label class="check-row"><input type="checkbox"><span>独立做对上面 6 道六年级自测题中的至少 5 道，并能讲出四步解题依据</span></label>
+    </div>
+  </section>
+
+  <!-- Section 7: Sources & Boundaries -->
+  <section class="card" id="sec-source">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">07</span>依据、教学简化与边界说明</h2>
+      </div>
+    </div>
+    <div class="evidence">
+      <ul>
+        <li><strong>教学依据：</strong>参照教育部《义务教育英语课程标准（2022年版）》二级（小学五、六年级）语言知识要求，以及人教版（PEP）小学英语五年级（一般现在时及三单）与六年级下册 Unit 2–Unit 4（一般过去时与不规则变化）核心考点整理。</li>
+        <li><strong>教学简化说明：</strong>本图将助动词还原规则形象化为“照妖镜”口诀，并把谓语分成“be 动词 / 实义动词”双赛道（暂不展开情态动词 <code>can/should</code> 独立赛道，仅在句型转换口诀中提示 <code>can</code> 与 be 动词同规则）。</li>
+        <li><strong>学段边界：</strong>不引入初中阶段才系统区分的“一般过去时 vs 现在完成时”或“一般现在时表时刻表将来”；高频不规则动词表精选小学六年级必背 28 词，升入初中后再扩展完整百词表。</li>
+        <li><strong>离线说明：</strong>本页面所有图形、样式与交互脚本均为本地内联资源，无需联网即可直接双击打开使用。</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  /* 1. Node details data (shared IDs across views) */
+  const NODES = {
+    'n-time': {
+      badge: '★ 已提到',
+      isGap: false,
+      title: '本质区别与时间标志词',
+      desc: '第一关先判“时间轴”：一般现在时管日常习惯、当前状态和客观真理；一般过去时管过去已经发生并结束的动作或状态。',
+      example: '一般现在：I play football <strong>every day</strong>.<br>一般过去：I played football <strong>yesterday</strong>.',
+      trap: '不要一看到 morning 就选现在时！<code>this morning</code> 如果说话时上午已经过去，要用一般过去时。',
+      links: ['n-context', 'n-be', 'n-verb']
+    },
+    'n-context': {
+      badge: '+ 补齐盲区',
+      isGap: true,
+      title: '没有时间标志词怎么判时态？',
+      desc: '六年级拔高题常故意藏起 yesterday 或 every day。此时用两招：① 是客观真理/常识 → 一般现在时；② 看同句或对话里另一个动词是不是过去式 → 保持时态一致。',
+      example: '真理：The earth <code>goes</code> around the sun.<br>对话上下文：—Where is Tom? —He <code>went</code> to the park.',
+      trap: '漏掉这个盲区，遇到无标志词的对话题和科普句只能靠猜。',
+      links: ['n-time', 'n-solve']
+    },
+    'n-be': {
+      badge: '+ 补齐盲区',
+      isGap: true,
+      title: '赛道 A：be 动词（大力士赛道）',
+      desc: '表示“是、在、处于某种状态”（如 happy, tall, at home）时走这条赛道。一般现在时用 am/is/are，一般过去时用 was/were。',
+      example: '否定：He <code>wasn\'t</code> at home yesterday.<br>疑问：<code>Were</code> you happy? —Yes, I <code>was</code>.',
+      trap: '最大病句：绝不能在 be 动词句子里塞进 do/does/did！（错：He didn\'t at home. / Did you was...?）',
+      links: ['n-time', 'n-sentences']
+    },
+    'n-verb': {
+      badge: '+ 补齐盲区',
+      isGap: true,
+      title: '赛道 B：实义动词（动作赛道）',
+      desc: '表示具体动作（play, go, watch, eat, study）时走这条赛道。肯定句自己变形；一变否定或疑问，必须请助动词 do/does/did 帮忙。',
+      example: '现在否定：He <code>doesn\'t like</code> apples.<br>过去疑问：<code>Did</code> she <code>go</code> to school?',
+      trap: '助动词负责承担“三单”或“过去”，后面的实义动词千万不能重复变形！',
+      links: ['n-time', 'n-morph', 'n-sentences', 'n-mirror']
+    },
+    'n-morph': {
+      badge: '+ 补齐盲区',
+      isGap: true,
+      title: '动词变形双规则（三单 vs 过去式）',
+      desc: '肯定句专用！一般现在时只有“第三人称单数”才变形（+s/-es）；一般过去时所有人称全部变过去式（规则 +ed 或背不规则表）。',
+      example: '三单：watch→watches, study→studies, have→has<br>过去式：stop→stopped, go→went, buy→bought',
+      trap: '常把“元音+y”误改成 ies/ied！注意 <code>play → plays / played</code>，不能变 y 为 i。',
+      links: ['n-verb', 'n-sentences']
+    },
+    'n-sentences': {
+      badge: '★ 已提到',
+      isGap: false,
+      title: '四大句型全对比',
+      desc: '掌握肯定句、否定句、一般疑问句（及回答）、特殊疑问句的公式。两条赛道（be vs 实义）各有一套清晰转换规律。',
+      example: '特殊疑问句：Where <code>did</code> you <code>go</code> yesterday?<br>特例（对主语提问）：<code>Who went</code> to the park?（不加 did）',
+      trap: '句型转换常忘 3 件小事：首字母大写、some 变 any、第一人称变第二人称。',
+      links: ['n-be', 'n-verb', 'n-solve']
+    },
+    'n-solve': {
+      badge: '★ 已提到',
+      isGap: false,
+      title: '小学六年级四步解题法',
+      desc: '把所有语法规则串成考场 10 秒 SOP：① 圈线索定时态 → ② 看动词分赛道 → ③ 看句型套公式 → ④ 照妖镜 3 秒复核。',
+      example: '例：Tom ____ (not go) to school yesterday.<br>① yesterday(过去) → ② go(实义) → ③ 否定(didn\'t) → ④ 照妖镜(go原形) = <code>didn\'t go</code>',
+      trap: '跳过第 1 步直接看括号写词，最容易看漏句尾的 yesterday 或 every Sunday。',
+      links: ['n-sentences', 'n-mirror']
+    },
+    'n-mirror': {
+      badge: '+ 补齐盲区',
+      isGap: true,
+      title: '助动词“照妖镜”铁律（必背！）',
+      desc: '小学六年级考频第一的得分点：只要句中出现 <code>do / does / don\'t / doesn\'t / did / didn\'t</code>，紧跟在后面的实义动词 100% 变回原形！',
+      example: '✓ <code>Did</code> you <code>eat</code> breakfast?<br>✓ She <code>doesn\'t watch</code> TV.<br>✓ He <code>didn\'t go</code> there.',
+      trap: '✗ Did you ate...? / ✗ She doesn\'t watches... / ✗ He didn\'t went...（统统扣分！）',
+      links: ['n-verb', 'n-solve']
+    },
+    /* Flow view nodes */
+    'f-step1': {
+      badge: '★ Step 1',
+      isGap: false,
+      title: 'Step 1：圈线索，定时态',
+      desc: '拿到任何题，先用笔把时间标志词圈出来。没有时间标志词，就看是不是客观真理，或看前后句其他动词的时态。',
+      example: '圈 <code>every Sunday / usually</code> → 一般现在时<br>圈 <code>yesterday / last week / ago</code> → 一般过去时',
+      trap: '切忌只看前半句就动笔！标志词最喜欢躲在句子最后面。',
+      links: ['f-present', 'f-past']
+    },
+    'f-present': {
+      badge: '一般现在时分支',
+      isGap: false,
+      title: '锁定：一般现在时',
+      desc: '进入一般现在时后，头号警报立刻拉响：<strong>检查主语是不是第三人称单数</strong>（he / she / it / 单个的人或物）。',
+      example: '<code>My mother</code>（三单）→ likes / doesn\'t like / Does...like?<br><code>My parents</code>（复数）→ like / don\'t like / Do...like?',
+      trap: '<code>Everyone / Tom / The dog</code> 都是三单；<code>You / I / Tom and Jerry</code> 不是三单。',
+      links: ['f-step1', 'f-step2']
+    },
+    'f-past': {
+      badge: '一般过去时分支',
+      isGap: false,
+      title: '锁定：一般过去时',
+      desc: '好消息：实义动词过去式不分三单，所有人称一律统一！只需要重点检查“是不是不规则动词”。',
+      example: 'I / He / They <code>went</code> to Beijing last year.<br>be 动词例外：单数/I 用 <code>was</code>，复数/you 用 <code>were</code>。',
+      trap: '容易把不规则动词直接加 -ed（如把 eat 写成 eated，正确是 ate）。',
+      links: ['f-step1', 'f-step2']
+    },
+    'f-step2': {
+      badge: '+ Step 2（盲区）',
+      isGap: true,
+      title: 'Step 2：看动词身份，分两条赛道',
+      desc: '检查句子的核心谓语是 be 动词（表“是/在/状态”），还是实义动词（表具体动作）。两套规则严格隔离！',
+      example: '状态句：He ____ (be) tired yesterday. → 走 be 赛道 (was)<br>动作句：He ____ (play) games yesterday. → 走实义赛道 (played)',
+      trap: '把两条赛道混在一起，是六年级句型转换最常见的扣分根源。',
+      links: ['f-be-rule', 'f-verb-rule']
+    },
+    'f-be-rule': {
+      badge: '+ Step 3A',
+      isGap: true,
+      title: 'Step 3A：be 动词自己变形',
+      desc: '否定直接加 not（wasn\'t / weren\'t / isn\'t / aren\'t），疑问直接提到主语前面，绝不请 do/does/did。',
+      example: '<code>Were</code> you in Shanghai last year? —No, I <code>wasn\'t</code>.',
+      trap: '用 <code>Were you...?</code> 提问，答句换成 <code>I</code> 必须配 <code>was / wasn\'t</code>。',
+      links: ['f-step2', 'f-step4']
+    },
+    'f-verb-rule': {
+      badge: '★ Step 3B',
+      isGap: false,
+      title: 'Step 3B：实义动词按句型变形',
+      desc: '肯定句直接把动词变三单或过去式；否定句和疑问句请出助动词 do / does / did，后面紧跟动词原形。',
+      example: '肯定：She <code>bought</code> a book.<br>否定：She <code>didn\'t buy</code> a book.<br>疑问：<code>Did</code> she <code>buy</code> a book?',
+      trap: '特殊疑问句容易漏掉助动词，写成 <code>What you did?</code>（正确：<code>What did you do?</code>）。',
+      links: ['f-step2', 'f-step4']
+    },
+    'f-step4': {
+      badge: '+ Step 4（必查）',
+      isGap: true,
+      title: 'Step 4：照妖镜 3 秒复核',
+      desc: '写完答案别急着走，花 3 秒扫一遍：① 助动词后还原了吗？② 问答一致吗？③ 首字母、标点、some→any 改了吗？',
+      example: 'He ate <code>some</code> bread. → <code>Did</code> he <code>eat</code> <code>any</code> bread<code>?</code>',
+      trap: '很多同学语法全对了，却因为忘把 some 改 any 或忘加问号丢掉 1 分。',
+      links: ['f-verb-rule', 'f-be-rule']
+    }
+  };
+
+  let currentView = 'structure';
+  let activeNodeId = null;
+  let tourIndex = -1;
+
+  const TOUR_STEPS = [
+    {
+      view: 'flow',
+      node: 'f-step1',
+      edges: [['f-step1', 'f-past']],
+      text: '<strong>导览 1/5（例题：Tom ____ (not go) to school yesterday.）</strong>：先做 Step 1 圈线索——圈出句尾的 <code>yesterday</code>，立刻锁定<strong>一般过去时</strong>！（如果漏看它，就会误判成现在时 <code>doesn\'t go</code>）'
+    },
+    {
+      view: 'flow',
+      node: 'f-past',
+      edges: [['f-past', 'f-step2']],
+      text: '<strong>导览 2/5</strong>：进入一般过去时分支，所有人称统一，接着把题目送进 Step 2 检查动词身份。'
+    },
+    {
+      view: 'flow',
+      node: 'f-step2',
+      edges: [['f-step2', 'f-verb-rule']],
+      text: '<strong>导览 3/5</strong>：括号里是 <code>go</code>（去），这是具体动作，属于<strong>实义动词赛道</strong>，所以绝不能用 <code>wasn\'t</code>。'
+    },
+    {
+      view: 'flow',
+      node: 'f-verb-rule',
+      edges: [['f-verb-rule', 'f-step4']],
+      text: '<strong>导览 4/5</strong>：括号里有 <code>not</code>，要变否定句。一般过去时实义动词否定请出助动词 <code>didn\'t</code>！'
+    },
+    {
+      view: 'flow',
+      node: 'f-step4',
+      edges: [],
+      text: '<strong>导览 5/5（终点！）</strong>：通过照妖镜复核——<code>didn\'t</code> 已经背走了“过去”，所以 <code>go</code> 必须保持原形！最终答案：<code>didn\'t go</code>（避开了 <code>didn\'t went</code> 陷阱）。'
+    }
+  ];
+
+  function getActiveSvg() {
+    return document.getElementById(currentView === 'structure' ? 'svg-structure' : 'svg-flow');
+  }
+
+  function switchView(view) {
+    currentView = view;
+    document.querySelectorAll('.map-toolbar .tab-btn').forEach(btn => {
+      const on = btn.dataset.view === view;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.getElementById('svg-structure').style.display = view === 'structure' ? 'block' : 'none';
+    document.getElementById('svg-flow').style.display = view === 'flow' ? 'block' : 'none';
+    clearHighlight();
+  }
+
+  function clearHighlight() {
+    activeNodeId = null;
+    document.querySelectorAll('.node-g').forEach(n => n.classList.remove('selected', 'dimmed'));
+    document.querySelectorAll('.edge-g').forEach(e => e.classList.remove('highlighted', 'dimmed'));
+  }
+
+  function selectNode(id, customEdges) {
+    const info = NODES[id];
+    if (!info) return;
+    const svg = getActiveSvg();
+    if (!svg.querySelector(`.node-g[data-id="${id}"]`)) {
+      switchView(id.startsWith('f-') ? 'flow' : 'structure');
+    }
+    const targetSvg = getActiveSvg();
+    activeNodeId = id;
+
+    const neighborIds = new Set([id]);
+    const edges = targetSvg.querySelectorAll('.edge-g');
+    edges.forEach(edge => {
+      const f = edge.dataset.from;
+      const t = edge.dataset.to;
+      let match = false;
+      if (customEdges) {
+        match = customEdges.some(([cf, ct]) => cf === f && ct === t);
+      } else {
+        match = (f === id || t === id);
+      }
+      edge.classList.toggle('highlighted', match);
+      edge.classList.toggle('dimmed', !match);
+      if (match) {
+        neighborIds.add(f);
+        neighborIds.add(t);
+      }
+    });
+
+    targetSvg.querySelectorAll('.node-g').forEach(node => {
+      const nid = node.dataset.id;
+      node.classList.toggle('selected', nid === id);
+      node.classList.toggle('dimmed', !neighborIds.has(nid));
+    });
+
+    const badge = document.getElementById('dpBadge');
+    badge.textContent = info.badge;
+    badge.className = info.isGap ? 'pill-gap' : 'pill-mention';
+    document.getElementById('dpTitle').textContent = info.title;
+    document.getElementById('dpDesc').innerHTML = info.desc;
+    document.getElementById('dpExample').innerHTML = info.example;
+    document.getElementById('dpTrap').innerHTML = '<strong>高频陷阱：</strong>' + info.trap;
+
+    const linksBox = document.getElementById('dpLinks');
+    linksBox.innerHTML = '';
+    (info.links || []).forEach(lid => {
+      if (!NODES[lid]) return;
+      const b = document.createElement('button');
+      b.className = 'chip-link';
+      b.textContent = '→ ' + NODES[lid].title.replace(/^Step \d[AB]?：/, '');
+      b.onclick = () => selectNode(lid);
+      linksBox.appendChild(b);
+    });
+  }
+
+  document.querySelectorAll('.node-g').forEach(g => {
+    g.addEventListener('click', () => {
+      stopTour();
+      selectNode(g.dataset.id);
+    });
+  });
+
+  document.querySelectorAll('.map-toolbar .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopTour();
+      switchView(btn.dataset.view);
+    });
+  });
+
+  function renderTour() {
+    const step = TOUR_STEPS[tourIndex];
+    if (!step) return;
+    if (currentView !== step.view) switchView(step.view);
+    document.getElementById('tourBar').classList.add('active');
+    document.getElementById('tourText').innerHTML = step.text;
+    document.getElementById('tourPrev').disabled = tourIndex === 0;
+    document.getElementById('tourNext').textContent = tourIndex === TOUR_STEPS.length - 1 ? '完成导览' : '下一步';
+    selectNode(step.node, step.edges);
+  }
+
+  function startTour() {
+    tourIndex = 0;
+    document.getElementById('sec-map').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    renderTour();
+  }
+
+  function stopTour() {
+    tourIndex = -1;
+    document.getElementById('tourBar').classList.remove('active');
+  }
+
+  document.getElementById('btnTour').addEventListener('click', startTour);
+  document.getElementById('startTourTop').addEventListener('click', startTour);
+  document.getElementById('tourPrev').addEventListener('click', () => {
+    if (tourIndex > 0) { tourIndex--; renderTour(); }
+  });
+  document.getElementById('tourNext').addEventListener('click', () => {
+    if (tourIndex < TOUR_STEPS.length - 1) { tourIndex++; renderTour(); }
+    else { stopTour(); clearHighlight(); }
+  });
+  document.getElementById('tourClose').addEventListener('click', () => {
+    stopTour();
+    clearHighlight();
+  });
+  document.getElementById('btnReset').addEventListener('click', () => {
+    stopTour();
+    clearHighlight();
+    document.getElementById('dpBadge').textContent = '★ 已提到';
+    document.getElementById('dpBadge').className = 'pill-mention';
+    document.getElementById('dpTitle').textContent = '视图已复位 · 点击任意节点探索';
+    document.getElementById('dpDesc').textContent = '你可以点击左侧任意模块查看白话解释、例句和陷阱，或点“跟着例题走一遍导览”。';
+    document.getElementById('dpExample').textContent = '推荐起点：点击「★ 本质区别与时间标志词」或「+ 赛道 A：be 动词」。';
+    document.getElementById('dpTrap').innerHTML = '<strong>高频陷阱：</strong>记住“有 be 用 be，无 be 请助动词，助动词后动词还原”。';
+    document.getElementById('dpLinks').innerHTML = '';
+  });
+
+  /* 2. Sentence table track tabs */
+  document.querySelectorAll('#sentenceTabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#sentenceTabs .tab-btn').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      const t = btn.dataset.track;
+      document.getElementById('table-action').style.display = (t === 'action' || t === 'both') ? 'block' : 'none';
+      document.getElementById('table-be').style.display = (t === 'be' || t === 'both') ? 'block' : 'none';
+    });
+  });
+
+  /* 3. Irregular verbs data & filter */
+  const VERBS = [
+    { base: 'am / is', past: 'was', cn: '是', group: 'core', note: '核心' },
+    { base: 'are', past: 'were', cn: '是', group: 'core', note: '核心' },
+    { base: 'do / does', past: 'did', cn: '做', group: 'core', note: '核心' },
+    { base: 'go', past: 'went', cn: '去', group: 'core', note: '核心' },
+    { base: 'have / has', past: 'had', cn: '有/吃', group: 'core', note: '核心' },
+    { base: 'eat', past: 'ate', cn: '吃', group: 'core', note: '核心' },
+    { base: 'see', past: 'saw', cn: '看见', group: 'core', note: '核心' },
+    { base: 'take', past: 'took', cn: '拿/拍照', group: 'core', note: '核心' },
+    { base: 'make', past: 'made', cn: '制作', group: 'core', note: '核心' },
+    { base: 'say', past: 'said', cn: '说', group: 'core', note: '核心' },
+    { base: 'read', past: 'read', cn: '读 (读音 /red/)', group: 'aa', note: 'A-A 同形' },
+    { base: 'put', past: 'put', cn: '放', group: 'aa', note: 'A-A 同形' },
+    { base: 'cut', past: 'cut', cn: '切', group: 'aa', note: 'A-A 同形' },
+    { base: 'hurt', past: 'hurt', cn: '受伤', group: 'aa', note: 'A-A 同形' },
+    { base: 'swim', past: 'swam', cn: '游泳', group: 'vowel', note: 'i → a' },
+    { base: 'sing', past: 'sang', cn: '唱歌', group: 'vowel', note: 'i → a' },
+    { base: 'drink', past: 'drank', cn: '喝', group: 'vowel', note: 'i → a' },
+    { base: 'sit', past: 'sat', cn: '坐', group: 'vowel', note: 'i → a' },
+    { base: 'give', past: 'gave', cn: '给', group: 'vowel', note: 'i → a' },
+    { base: 'come', past: 'came', cn: '来', group: 'vowel', note: 'o → a' },
+    { base: 'run', past: 'ran', cn: '跑', group: 'vowel', note: 'u → a' },
+    { base: 'ride', past: 'rode', cn: '骑', group: 'vowel', note: 'i → o' },
+    { base: 'write', past: 'wrote', cn: '写', group: 'vowel', note: 'i → o' },
+    { base: 'get', past: 'got', cn: '得到', group: 'vowel', note: 'e → o' },
+    { base: 'buy', past: 'bought', cn: '买', group: 't', note: '-ought' },
+    { base: 'sleep', past: 'slept', cn: '睡觉', group: 't', note: '-t' },
+    { base: 'feel', past: 'felt', cn: '感觉', group: 't', note: '-t' },
+    { base: 'teach', past: 'taught', cn: '教', group: 't', note: '-aught' }
+  ];
+
+  let activeVerbGroup = 'all';
+  function renderVerbs() {
+    const q = document.getElementById('verbSearch').value.trim().toLowerCase();
+    const list = VERBS.filter(v => {
+      const okGroup = activeVerbGroup === 'all' || v.group === activeVerbGroup;
+      const okQuery = !q || v.base.includes(q) || v.past.includes(q) || v.cn.includes(q);
+      return okGroup && okQuery;
+    });
+    const grid = document.getElementById('verbGrid');
+    if (!list.length) {
+      grid.innerHTML = '<div style="color:#526277; font-size:14px;">没有匹配的动词，试试清空关键词。</div>';
+      return;
+    }
+    grid.innerHTML = list.map(v => `
+      <div class="verb-card">
+        <div class="verb-pair">${v.base} → <span>${v.past}</span></div>
+        <div class="verb-meta"><span>${v.cn}</span><span>${v.note}</span></div>
+      </div>
+    `).join('');
+  }
+
+  document.querySelectorAll('#verbGroupTabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#verbGroupTabs .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      activeVerbGroup = btn.dataset.group;
+      renderVerbs();
+    });
+  });
+  document.getElementById('verbSearch').addEventListener('input', renderVerbs);
+  renderVerbs();
+
+  /* 4. Interactive 6-question Grade 6 quiz */
+  const QUIZ = [
+    {
+      tag: '选择 · 标志词 + 三单',
+      q: '1. My brother usually ____ football after school.',
+      opts: ['A. play', 'B. plays', 'C. played'],
+      ans: 1,
+      exp: '<strong>正确答案：B. plays</strong><br>四步拆解：① 圈出 <code>usually</code> → 一般现在时；② <code>play</code> 是实义动词；③ 肯定句看主语 <code>My brother</code> 是三单 → 加 <code>-s</code>；④ 无助动词，直接选 <code>plays</code>。'
+    },
+    {
+      tag: '选择 · 照妖镜陷阱',
+      q: '2. —Did you ____ your grandma last weekend? —Yes, I did.',
+      opts: ['A. visit', 'B. visited', 'C. visits'],
+      ans: 0,
+      exp: '<strong>正确答案：A. visit</strong><br>四步拆解：① <code>last weekend</code> 是过去时；② <code>visit</code> 是实义动词；③ 句首已有助动词 <code>Did</code>；④ <strong>照妖镜铁律</strong>：<code>Did</code> 后面必须跟动词原形 <code>visit</code>！'
+    },
+    {
+      tag: '填空 · 不规则过去式',
+      q: '3. She ____ (buy) a new storybook two days ago.',
+      opts: ['buyed', 'buys', 'bought'],
+      ans: 2,
+      exp: '<strong>正确答案：bought</strong><br>四步拆解：① 圈出 <code>two days ago</code> → 一般过去时；② <code>buy</code> 是实义动词；③ 肯定句无助动词，查不规则表 <code>buy → bought</code>；④ 避开错写 <code>buyed</code>。'
+    },
+    {
+      tag: '填空 · be 动词赛道',
+      q: '4. ____ you at home yesterday evening? —No, I ____.',
+      opts: ['Did / didn\'t', 'Were / wasn\'t', 'Were / weren\'t'],
+      ans: 1,
+      exp: '<strong>正确答案：Were / wasn\'t</strong><br>四步拆解：① <code>yesterday evening</code> → 过去时；② 句中没有动作词，<code>at home</code> 是状态 → 走 <strong>be 动词赛道</strong>（排除 Did）；③ <code>you</code> 配 <code>Were</code>；④ 答句主语变为 <code>I</code>，必须配 <code>wasn\'t</code>。'
+    },
+    {
+      tag: '句型转换 · 三单变否定',
+      q: '5. 把 Amy watches TV every night. 改为否定句，哪项正确？',
+      opts: ['Amy doesn\'t watches TV every night.', 'Amy don\'t watch TV every night.', 'Amy doesn\'t watch TV every night.'],
+      ans: 2,
+      exp: '<strong>正确答案：Amy doesn\'t watch TV every night.</strong><br>四步拆解：① <code>every night</code> → 现在时；② <code>watches</code> 实义动词；③ 主语 Amy 是三单，请 <code>doesn\'t</code>；④ 照妖镜把 <code>watches</code> 打回原形 <code>watch</code>。'
+    },
+    {
+      tag: '句型转换 · 过去时变疑问',
+      q: '6. 把 He ate some noodles this morning. 改为一般疑问句，哪项正确？',
+      opts: ['Did he eat any noodles this morning?', 'Did he ate some noodles this morning?', 'Does he eat any noodles this morning?'],
+      ans: 0,
+      exp: '<strong>正确答案：Did he eat any noodles this morning?</strong><br>四步拆解：① <code>ate</code> 表明是一般过去时；② 实义动词请 <code>Did</code> 提前；③ 照妖镜把 <code>ate</code> 还原为 <code>eat</code>；④ 复核：疑问句中 <code>some</code> 要改成 <code>any</code>！'
+    }
+  ];
+
+  const quizBox = document.getElementById('quizList');
+  QUIZ.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-item';
+    card.innerHTML = `
+      <p class="quiz-q"><span class="quiz-tag">${item.tag}</span>${item.q}</p>
+      <div class="quiz-opts"></div>
+      <div class="quiz-exp" id="qexp-${idx}">${item.exp}</div>
+    `;
+    const optsDiv = card.querySelector('.quiz-opts');
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = optText;
+      btn.addEventListener('click', () => {
+        optsDiv.querySelectorAll('.opt-btn').forEach((b, bi) => {
+          b.classList.remove('correct', 'wrong');
+          if (bi === item.ans) b.classList.add('correct');
+          else if (bi === oIdx) b.classList.add('wrong');
+        });
+        document.getElementById(`qexp-${idx}`).classList.add('show');
+      });
+      optsDiv.appendChild(btn);
+    });
+    quizBox.appendChild(card);
+  });
+
+  /* 5. Checklist progress */
+  const checks = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
+  function updateProgress() {
+    const done = checks.filter(c => c.checked).length;
+    document.getElementById('progressText').textContent = `已完成 ${done} / ${checks.length} 项`;
+    const bar = document.getElementById('progressBar');
+    bar.value = done;
+    bar.setAttribute('aria-valuenow', String(done));
+    checks.forEach(c => c.closest('.check-row').classList.toggle('done', c.checked));
+  }
+  checks.forEach(c => c.addEventListener('change', updateProgress));
+  updateProgress();
+})();
+</script>
+</body>
+</html>
