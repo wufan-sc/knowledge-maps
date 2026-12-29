@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一般现在时 vs 一般过去时 · 交互式三维教学模型（小学六年级）</title>
+<style>
+  :root {
+    --bg: #eef2f7;
+    --panel: #ffffff;
+    --panel-soft: #f7f9fc;
+    --border: #d8e1ec;
+    --text: #1b2838;
+    --muted: #54657c;
+    --present: #0f766e;
+    --present-soft: #e6f6f3;
+    --past: #b45309;
+    --past-soft: #fef3e6;
+    --gap: #4338ca;
+    --gap-soft: #eef2ff;
+    --warn: #b91c1c;
+    --warn-soft: #fef2f2;
+    --radius: 16px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 14px 16px 28px;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: clamp(19px, 2.5vw, 24px);
+    line-height: 1.3;
+  }
+  .title-block h1 .c-present { color: var(--present); }
+  .title-block h1 .c-past { color: var(--past); }
+  .title-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11.5px;
+    background: var(--gap-soft);
+    color: var(--gap);
+    border: 1px dashed #a5b4fc;
+  }
+  .top-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    cursor: pointer;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--present); color: var(--present); }
+  .btn.active {
+    background: var(--present-soft);
+    border-color: var(--present);
+    color: var(--present);
+  }
+  .btn-primary {
+    background: var(--present);
+    color: #fff;
+    border-color: var(--present);
+  }
+  .btn-primary:hover { background: #0d5e58; color: #fff; }
+  .btn-warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-color: #fca5a5;
+  }
+  .btn-warn:hover { background: #fee2e2; color: #991b1b; }
+
+  /* Main Layout */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+
+  /* 3D Stage Card */
+  .stage-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: var(--panel-soft);
+    border-bottom: 1px solid var(--border);
+  }
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .slider-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .slider-wrap input[type="range"] {
+    width: 78px;
+    accent-color: var(--present);
+    cursor: pointer;
+  }
+
+  .viewport-box {
+    position: relative;
+    width: 100%;
+    height: 560px;
+    background: radial-gradient(circle at 50% 35%, #f8fbff 0%, #e4ecf5 100%);
+    touch-action: none;
+    user-select: none;
+  }
+  canvas#scene3d {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+  canvas#scene3d:active { cursor: grabbing; }
+
+  /* Floating HUD overlays */
+  .hud-top-left {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+    max-width: calc(100% - 24px);
+  }
+  .hud-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    width: fit-content;
+  }
+  .hud-explode-warn {
+    display: none;
+    background: rgba(254, 243, 199, 0.96);
+    border-color: #f59e0b;
+    color: #92400e;
+    font-weight: 700;
+    pointer-events: auto;
+  }
+  .hud-explode-warn.show { display: inline-flex; }
+
+  .hud-bottom {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    pointer-events: none;
+  }
+  .axis-legend {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .cam-presets {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    pointer-events: auto;
+  }
+  .cam-btn {
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--text);
+  }
+  .cam-btn:hover { border-color: var(--present); color: var(--present); }
+
+  /* Guided Tour Strip */
+  .tour-strip {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: #fffbeb;
+    border-top: 1px solid #fcd34d;
+  }
+  .tour-strip.show { display: flex; }
+  .tour-copy {
+    flex: 1;
+    min-width: 220px;
+    font-size: 13.5px;
+    color: #78350f;
+  }
+  .tour-copy strong { color: #92400e; }
+  .tour-nav { display: flex; gap: 6px; }
+
+  /* Animation Status Bar */
+  .anim-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: var(--panel-soft);
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .anim-status {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .anim-status strong { color: var(--text); }
+
+  /* Right Sidebar */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .side-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .side-card h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tag-mention {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--present-soft);
+    color: var(--present);
+  }
+  .tag-gap {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--gap-soft);
+    color: var(--gap);
+    border: 1px dashed #a5b4fc;
+  }
+  .detail-title {
+    margin: 6px 0 4px;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  .detail-layer {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .detail-desc {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .mini-box {
+    background: var(--panel-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    margin-top: 8px;
+  }
+  .mini-box strong { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .trap-box {
+    background: var(--warn-soft);
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13px;
+    color: #7f1d1d;
+    margin-top: 8px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    background: #eef2f7;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #0f172a;
+  }
+
+  /* Parts Navigator List (for occluded/internal parts) */
+  .part-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .part-btn {
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    font-size: 12.5px;
+    padding: 7px 9px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel-soft);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: all 0.14s ease;
+  }
+  .part-btn:hover { border-color: var(--present); background: #fff; }
+  .part-btn.selected {
+    border-color: #d97706;
+    background: #fffbeb;
+    box-shadow: 0 0 0 1px #d97706;
+  }
+  .part-btn .p-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Auxiliary 2D Quick Comparison Card */
+  .aux-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 6px;
+  }
+  .aux-table th, .aux-table td {
+    padding: 6px 7px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .aux-table th:first-child, .aux-table td:first-child {
+    white-space: nowrap;
+  }
+  .aux-table th {
+    background: var(--panel-soft);
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .source-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  #loadingOverlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(248, 251, 255, 0.95);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: var(--present);
+    z-index: 5;
+  }
+
+  @media (max-width: 980px) {
+    .workspace { grid-template-columns: 1fr; }
+    .viewport-box { height: 460px; }
+  }
+  @media (max-width: 560px) {
+    .app { padding: 10px 10px 24px; }
+    .topbar { padding: 12px; }
+    .viewport-box { height: auto; }
+    canvas#scene3d { height: 330px; }
+    .part-list { grid-template-columns: 1fr; }
+    .hud-bottom { position: static; padding: 8px 12px; background: var(--panel-soft); border-top: 1px solid var(--border); pointer-events: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="title-block">
+      <h1><span class="c-present">一般现在时</span> vs <span class="c-past">一般过去时</span> · 3D 双轨语法解码装置</h1>
+      <div class="title-meta">
+        <span class="meta-pill">教学概念空间隐喻模型（非物理实体 · 示意比例与色彩）</span>
+        <span>小学六年级 · 100% 离线单文件 · 拖拽旋转 / 滚轮缩放 / 点击任意部件</span>
+      </div>
+    </div>
+    <div class="top-btns">
+      <button class="btn btn-primary" id="btnTour">▶ 5 步聚焦导览</button>
+      <button class="btn" id="btnReset">↺ 一键复位</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left: Interactive 3D Canvas -->
+    <section class="stage-card" aria-label="交互式三维教学模型视口">
+      <div class="stage-toolbar">
+        <div class="control-group">
+          <button class="btn" id="btnCutaway" aria-pressed="false">✂ 剖切外罩（看内部引擎）</button>
+          <button class="btn" id="btnExplode" aria-pressed="false">✦ 爆炸分层拆解</button>
+          <button class="btn active" id="btnLabels" aria-pressed="true">🏷 三维标签</button>
+        </div>
+        <div class="control-group">
+          <label class="slider-wrap">
+            <span>拆解距</span>
+            <input type="range" id="explodeRange" min="0" max="100" value="0" aria-label="爆炸分层拆解距离">
+          </label>
+          <button class="btn" id="btnZoomIn" title="放大">＋</button>
+          <button class="btn" id="btnZoomOut" title="缩小">－</button>
+        </div>
+      </div>
+
+      <div class="viewport-box" id="viewportBox">
+        <div id="loadingOverlay">正在初始化 3D 教学模型…</div>
+        <canvas id="scene3d" aria-label="可旋转、缩放与点选的三维语法双轨模型"></canvas>
+
+        <div class="hud-top-left">
+          <div class="hud-badge">
+            <span>操作：按住拖拽 360° 旋转 · 滚轮缩放 · 点击部件看详解</span>
+          </div>
+          <div class="hud-badge hud-explode-warn" id="explodeNotice">
+            <span>⚠ 爆炸视图仅为教学分层示意，非真实贴合位置</span>
+            <button class="btn" id="btnQuickReassemble" style="padding:2px 8px; font-size:11.5px;">恢复原位</button>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="axis-legend">
+            <strong>三维空间映射（教学隐喻）：</strong><br>
+            X 左右 = 现在区 ↔ 过去区 ｜ Z 平行双道 = be 动词专用道 ↔ 动作词专用道（实义动词） ｜ Y 上下 = 4 层解题结构
+          </div>
+          <div class="cam-presets" aria-label="快速视角切换">
+            <button class="cam-btn" data-cam="iso">整体斜视</button>
+            <button class="cam-btn" data-cam="front">正面看时间轴</button>
+            <button class="cam-btn" data-cam="top">俯视双赛道</button>
+            <button class="cam-btn" data-cam="inside">近看内部引擎</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-strip" id="tourStrip" aria-live="polite">
+        <div class="tour-copy" id="tourCopy"></div>
+        <div class="tour-nav">
+          <button class="btn" id="tourPrev">上一步</button>
+          <button class="btn btn-primary" id="tourNext">下一步</button>
+          <button class="btn" id="tourExit">结束</button>
+        </div>
+      </div>
+
+      <div class="anim-bar">
+        <div class="control-group">
+          <button class="btn btn-warn" id="btnAnimMirror">▶ 演示机制 1：助动词“照妖镜”还原（didn't go）</button>
+          <button class="btn" id="btnAnimBe">▶ 演示机制 2：be 动词专用道直通（Were you...?）</button>
+          <button class="btn" id="btnAnimStop">■ 停止动画</button>
+        </div>
+        <div class="anim-status" id="animStatus">机制演示待命：点击按钮观看动词令牌如何穿过对应赛道。</div>
+      </div>
+    </section>
+
+    <!-- Right: Synchronized Inspector + Part List + Auxiliary 2D Table -->
+    <aside class="sidebar">
+      <section class="side-card" aria-live="polite">
+        <h2>
+          <span>部件详情与机制解析</span>
+          <span class="tag-mention" id="dpStatus">★ 已提到</span>
+        </h2>
+        <div class="detail-title" id="dpTitle">整体装置 · 英语时态双轨解码机</div>
+        <div class="detail-layer" id="dpLayer">空间位置：4 层嵌套结构（时间底座 → 内部内核 → 句型舱 → 顶层照妖镜）</div>
+        <p class="detail-desc" id="dpDesc">点击左侧 3D 模型中的任意部件，或从下方目录选中（可直接穿透查看内部内核），即可同步高亮并查看小学六年级例句和避坑规则。</p>
+        <div class="mini-box">
+          <strong>空间关系与核心例句</strong>
+          <div id="dpRel">先按 X 轴（时间标志词）决定左右半区，再分清走“be 动词专用道”还是“动作词专用道（实义动词）”，最后穿过顶层照妖镜复核。</div>
+        </div>
+        <div class="trap-box" id="dpTrap">
+          <strong>六年级必防陷阱：</strong>“be 动词专用道”与“动作词专用道（实义动词）”中间有红色隔离墙，绝不能把 <code>was/were</code> 和 <code>do/does/did</code> 混在一起！
+        </div>
+      </section>
+
+      <section class="side-card">
+        <h2>
+          <span>三维部件目录（点击定位）</span>
+          <span style="font-size:12px; color:var(--muted); font-weight:500;">含内部隐蔽部件</span>
+        </h2>
+        <div class="part-list" id="partList"></div>
+      </section>
+
+      <section class="side-card">
+        <h2>
+          <span>辅助二维速查：四大句型公式</span>
+          <span style="font-size:11.5px; color:var(--muted); font-weight:500;">纯分类对照用二维表</span>
+        </h2>
+        <table class="aux-table">
+          <thead>
+            <tr>
+              <th>句型</th>
+              <th>一般现在（三单）</th>
+              <th>一般过去（通用）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>肯定</strong></td>
+              <td><code>plays</code> / <code>is</code></td>
+              <td><code>played / went</code> / <code>was</code></td>
+            </tr>
+            <tr>
+              <td><strong>否定</strong></td>
+              <td><code>doesn't play</code> / <code>isn't</code></td>
+              <td><code>didn't go</code> / <code>wasn't</code></td>
+            </tr>
+            <tr>
+              <td><strong>一般疑问</strong></td>
+              <td><code>Does...play?</code> / <code>Is...?</code></td>
+              <td><code>Did...go?</code> / <code>Was/Were...?</code></td>
+            </tr>
+            <tr>
+              <td><strong>特殊疑问</strong></td>
+              <td><code>Where does...go?</code></td>
+              <td><code>Where did...go?</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="side-card">
+        <h2><span>依据与模型说明</span></h2>
+        <div class="source-note">
+          <strong>教学来源：</strong>教育部《义务教育英语课程标准（2022年版）》二级（小学五、六年级）及人教版（PEP）五年级/六年级下册 Unit 2–4 核心语法。<br>
+          <strong>空间声明：</strong>语法概念本身无物理坐标，本三维装置为<strong>教学空间隐喻模型</strong>（示意颜色、非按比例、爆炸拆解仅用于展示内外层级与赛道隔离）。全部代码与渲染引擎本地内联，无需联网。
+        </div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<script>
+(function () {
+  const canvas = document.getElementById('scene3d');
+  const ctx = canvas.getContext('2d');
+  const loadingOverlay = document.getElementById('loadingOverlay');
+
+  if (!ctx) {
+    loadingOverlay.textContent = '当前浏览器不支持 Canvas 2D 渲染，请使用最新版 Chrome / Safari / Edge 打开。';
+    return;
+  }
+
+  /* =====================================================================
+   * 1. DOMAIN PARTS METADATA (linked with 3D geometry & detail inspector)
+   * ===================================================================== */
+  const PARTS = [
+    {
+      id: 'base-present',
+      name: '① 一般现在时底座',
+      short: '现在时区',
+      layer: 'L1 底层 · X 轴左侧（习惯循环与真理区）',
+      status: '★ 已提到',
+      isGap: false,
+      internal: false,
+      explodeY: -1.1,
+      explodeX: -0.7,
+      explodeZ: 0,
+      cam: { yaw: -0.78, pitch: 0.44, dist: 15.5, tx: -2.2, ty: -0.8, tz: 0 },
+      desc: '代表“日常习惯、当前状态、客观真理”。只要句子里圈出 every day / usually / always / on Sundays 或自然规律，解题令牌就从这块青绿色底座出发。',
+      rel: '位于最底层左半区，上方直接托起“三单变形齿轮”和“现在时句型舱”。例：<code>He plays football every Sunday.</code>',
+      trap: '无标志词但属于客观事实（如 <code>The sun rises in the east.</code>）也必须落在此底座！'
+    },
+    {
+      id: 'base-past',
+      name: '② 一般过去时底座',
+      short: '过去时区',
+      layer: 'L1 底层 · X 轴右侧（过去已结束区）',
+      status: '★ 已提到',
+      isGap: false,
+      internal: false,
+      explodeY: -1.1,
+      explodeX: 0.7,
+      explodeZ: 0,
+      cam: { yaw: 0.72, pitch: 0.44, dist: 15.5, tx: 2.2, ty: -0.8, tz: 0 },
+      desc: '代表“过去某个时间已经发生并结束的动作或状态”。看到 yesterday / last week / two days ago / just now / in 2020 时，令牌落入这块暖橙色底座。',
+      rel: '位于最底层右半区，上方连接“不规则动词内核”与“过去时句型舱”。例：<code>She bought a book two days ago.</code>',
+      trap: '注意 <code>this morning</code> 如果说话时上午已过，也要走一般过去时底座！'
+    },
+    {
+      id: 'now-divider',
+      name: '③ NOW 时间分界镜',
+      short: '时间分界',
+      layer: 'L1-L2 中心纵墙 · X = 0 分界面',
+      status: '★ 已提到',
+      isGap: false,
+      internal: false,
+      explodeY: -0.3,
+      explodeX: 0,
+      explodeZ: 0,
+      cam: { yaw: 0.08, pitch: 0.32, dist: 15, tx: 0, ty: 0.2, tz: 0 },
+      desc: '把整台装置分成左右两个时态世界：左边管“反复发生与永恒事实（一般现在时）”，右边管“时间轴上已经翻篇的过去（一般过去时）”。',
+      rel: '对应四步解题法第 1 步（圈线索、定时态），决定了令牌进入左侧还是右侧工作区。',
+      trap: '别只看句首！时间标志词最爱藏在句子末尾，一定要读完整句再决定站哪一边。'
+    },
+    {
+      id: 'track-be',
+      name: '④ be 动词专用道（大力士道）',
+      short: 'be 动词专用道',
+      layer: 'L2 状态专用道（am/is/are ↔ was/were）',
+      status: '+ 补齐盲区',
+      isGap: true,
+      internal: false,
+      explodeY: 0.2,
+      explodeX: 0,
+      explodeZ: 1.5,
+      cam: { yaw: -0.22, pitch: 0.42, dist: 14.5, tx: 0, ty: 0.1, tz: 2.3 },
+      desc: '专管表示“是、在、某种状态”的句子（如 at home, happy, tall）。左段是 am/is/are，右段是 was/were，自己就能变否定和疑问！',
+      rel: '与旁边的“动作词专用道（实义动词）”平行但严格隔离：否定直接加 not，疑问直接提前，绝不拐进助动词舱。例：<code>Were you at home? —Yes, I was.</code>',
+      trap: '千万记住：<code>you</code> 的过去式永远是 <code>were</code>；但回答变成 <code>I</code> 时必须配 <code>was / wasn\'t</code>！'
+    },
+    {
+      id: 'shield-wall',
+      name: '⑤ 隔离红盾墙（防混用）',
+      short: '防混用隔离墙',
+      layer: 'L2 中央隔离带（隔开 be 动词与动作词）',
+      status: '+ 补齐盲区',
+      isGap: true,
+      internal: false,
+      explodeY: 0.35,
+      explodeX: 0,
+      explodeZ: 0,
+      cam: { yaw: 0.42, pitch: 0.52, dist: 14, tx: 0, ty: 0.4, tz: 0.4 },
+      desc: '小学六年级最重要的防错护栏：把“be 动词专用道”和“动作词专用道（实义动词）”彻底隔开，防止两套变形规则互相混用。',
+      rel: '当你判断句中没有动作词（如 He ____ at home yesterday.），红盾会挡住你去拿 <code>didn\'t</code>，提醒你留在 be 动词专用道用 <code>wasn\'t</code>。',
+      trap: '典型混用病句：✗ <code>Did you was happy?</code> / ✗ <code>He doesn\'t at home.</code>'
+    },
+    {
+      id: 'core-3rd',
+      name: '⑥ 内部引擎：三单变形齿轮',
+      short: '三单内核(内部)',
+      layer: 'L2 内部左舱 · 藏在半透明外罩内部',
+      status: '+ 补齐盲区',
+      isGap: true,
+      internal: true,
+      explodeY: 0.7,
+      explodeX: -0.9,
+      explodeZ: -1.2,
+      cam: { yaw: -0.68, pitch: 0.36, dist: 12.2, tx: -2.1, ty: 0.7, tz: -1.8 },
+      desc: '【内部部件·点剖切外罩更清晰】一般现在时肯定句专属引擎：只有主语是第三人称单数（he/she/it/单个名字）时启动，给实义动词装上 -s / -es。',
+      rel: '嵌套在动作词专用道（实义动词）左舱内部：<code>watch→watches</code>, <code>study→studies</code>, <code>have→has</code>；一旦变否定或疑问，齿轮关闭，交由助动词 <code>does</code> 接管。',
+      trap: '<code>play</code> 是“元音+y”，直接加 s 变 <code>plays</code>，不要错写成 plaies！'
+    },
+    {
+      id: 'core-irreg',
+      name: '⑦ 内部引擎：过去式不规则核',
+      short: '不规则核(内部)',
+      layer: 'L2 内部右舱 · 藏在半透明外罩内部',
+      status: '+ 补齐盲区',
+      isGap: true,
+      internal: true,
+      explodeY: 0.7,
+      explodeX: 0.9,
+      explodeZ: -1.2,
+      cam: { yaw: 0.68, pitch: 0.36, dist: 12.2, tx: 2.1, ty: 0.7, tz: -1.8 },
+      desc: '【内部部件·点剖切外罩更清晰】一般过去时肯定句核心舱：所有人称一视同仁，但必须先过“不规则核”查表（go→went, eat→ate, buy→bought），查不到再加 -ed。',
+      rel: '嵌套在动作词专用道（实义动词）右舱内部，仅在肯定句生效；若进入否定/疑问句，动词不经过此核变形，而是直接经照妖镜还原。',
+      trap: '六年级高频错误：把不规则词硬加 -ed，错写成 <code>goed / buyed / eated</code>。'
+    },
+    {
+      id: 'shell-cabin',
+      name: '⑧ 动作词专用道外罩：四大句型转换舱',
+      short: '动作词句型外罩',
+      layer: 'L3 中上层 · 包裹实义动词内部引擎',
+      status: '★ 已提到',
+      isGap: false,
+      internal: false,
+      explodeY: 1.75,
+      explodeX: 0,
+      explodeZ: -1.1,
+      cam: { yaw: -0.52, pitch: 0.38, dist: 15.2, tx: 0, ty: 1.4, tz: -1.5 },
+      desc: '实义动词的外层句型结构舱，负责把词序排成肯定句、否定句（don\'t/doesn\'t/didn\'t）、一般疑问句（Do/Does/Did 提前）和特殊疑问句。点击上方“✂ 剖切外罩”可掀开它看内部引擎！',
+      rel: '包裹着“三单齿轮”与“不规则核”，向上直通顶层“助动词照妖镜拱门”。',
+      trap: '特殊疑问句别漏助动词（✗ <code>Where you went?</code> → ✓ <code>Where did you go?</code>）；特例：对主语提问不加 did（<code>Who went?</code>）。'
+    },
+    {
+      id: 'mirror-arch',
+      name: '⑨ 顶层核心：助动词“照妖镜”拱门',
+      short: '照妖镜拱门',
+      layer: 'L4 最高层 · 实义动词否定/疑问必经之门',
+      status: '+ 补齐盲区',
+      isGap: true,
+      internal: false,
+      explodeY: 2.8,
+      explodeX: 0,
+      explodeZ: -1.2,
+      cam: { yaw: 0.32, pitch: 0.28, dist: 13.5, tx: 0, ty: 2.7, tz: -1.2 },
+      desc: '整台装置的终极安全门！只要助动词 <code>do / does / don\'t / doesn\'t / did / didn\'t</code> 亮灯启动，任何穿过拱门的动词（如 <code>went / played / watches</code>）都会被光束瞬间打回原形！',
+      rel: '横跨在动作词专用道（实义动词）最顶部，连接“句型转换舱”与最终答案输出。点击下方“▶ 演示机制 1”可观看实时还原动画！',
+      trap: '考频第一大坑：✗ <code>Did you went?</code> / ✗ <code>He didn\'t played.</code> / ✗ <code>She doesn\'t likes.</code> 统统会被扣分！'
+    }
+  ];
+
+  const PART_MAP = Object.fromEntries(PARTS.map(p => [p.id, p]));
+
+  /* =====================================================================
+   * 2. CAMERA & INTERACTION STATE
+   * ===================================================================== */
+  const DEFAULT_CAM = { yaw: -0.58, pitch: 0.44, dist: 16.5, tx: 0, ty: 0.7, tz: 0 };
+  const cam = { ...DEFAULT_CAM };
+  const targetCam = { ...DEFAULT_CAM };
+
+  const state = {
+    selectedId: null,
+    cutaway: false,
+    explode: 0,        // 0..1 animated
+    targetExplode: 0,  // 0..1
+    showLabels: true,
+    tourStep: -1,
+    animMode: null,    // null | 'mirror' | 'be'
+    animT: 0           // 0..1 looping
+  };
+
+  const CAM_PRESETS = {
+    iso: { ...DEFAULT_CAM },
+    front: { yaw: 0.0, pitch: 0.16, dist: 16.8, tx: 0, ty: 0.9, tz: 0 },
+    top: { yaw: 0.0, pitch: 1.28, dist: 17.5, tx: 0, ty: 0.2, tz: 0.2 },
+    inside: { yaw: 0.48, pitch: 0.34, dist: 11.8, tx: 0, ty: 0.9, tz: -1.6 }
+  };
+
+  /* =====================================================================
+   * 3. PURE 3D GEOMETRY HELPERS (Box / Octagonal Prism / Arch / Token)
+   * ===================================================================== */
+  function makeBox(partId, cx, cy, cz, sx, sy, sz, color, opacity = 1, stroke = null) {
+    const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+    const v = [
+      [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz],
+      [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
+      [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
+      [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz]
+    ];
+    const faces = [
+      [4, 5, 6, 7], // front +z
+      [1, 0, 3, 2], // back -z
+      [5, 1, 2, 6], // right +x
+      [0, 4, 7, 3], // left -x
+      [3, 7, 6, 2], // top +y
+      [0, 1, 5, 4]  // bottom -y
+    ];
+    return faces.map(idxs => ({
+      partId,
+      pts: idxs.map(i => v[i]),
+      color,
+      opacity,
+      stroke
+    }));
+  }
+
+  function makePrism(partId, cx, cy, cz, radius, height, sides, color, opacity = 1) {
+    const hy = height / 2;
+    const top = [], bot = [];
+    for (let i = 0; i < sides; i++) {
+      const a = (i / sides) * Math.PI * 2 + Math.PI / sides;
+      const x = cx + Math.cos(a) * radius;
+      const z = cz + Math.sin(a) * radius;
+      top.push([x, cy + hy, z]);
+      bot.push([x, cy - hy, z]);
+    }
+    const polys = [];
+    polys.push({ partId, pts: [...top].reverse(), color, opacity });
+    polys.push({ partId, pts: [...bot], color, opacity });
+    for (let i = 0; i < sides; i++) {
+      const n = (i + 1) % sides;
+      polys.push({
+        partId,
+        pts: [bot[i], bot[n], top[n], top[i]],
+        color,
+        opacity
+      });
+    }
+    return polys;
+  }
+
+  function partOffset(partId) {
+    const p = PART_MAP[partId];
+    if (!p) return [0, 0, 0];
+    const e = state.explode;
+    return [p.explodeX * e, p.explodeY * e, p.explodeZ * e];
+  }
+
+  function buildScenePolys() {
+    const polys = [];
+    const add = (partId, list) => {
+      const [ox, oy, oz] = partOffset(partId);
+      for (const f of list) {
+        polys.push({
+          ...f,
+          pts: f.pts.map(([x, y, z]) => [x + ox, y + oy, z + oz])
+        });
+      }
+    };
+
+    // L1: Present base (left, X < 0) & Past base (right, X > 0)
+    add('base-present', makeBox('base-present', -2.6, -1.0, 0.0, 4.7, 0.65, 6.2, '#0f766e'));
+    add('base-present', makeBox('base-present', -2.6, -0.62, 0.0, 4.3, 0.14, 5.7, '#2dd4bf'));
+
+    add('base-past', makeBox('base-past', 2.6, -1.0, 0.0, 4.7, 0.65, 6.2, '#b45309'));
+    add('base-past', makeBox('base-past', 2.6, -0.62, 0.0, 4.3, 0.14, 5.7, '#fbbf24'));
+
+    // NOW Divider (X = 0)
+    add('now-divider', makeBox('now-divider', 0, 0.15, 0, 0.24, 2.3, 6.1, '#334155', 0.92));
+    add('now-divider', makeBox('now-divider', 0, 1.38, 0, 0.34, 0.22, 6.2, '#0ea5e9', 0.95));
+
+    // L2 Front Track: be verb track (Z = +2.05)
+    add('track-be', makeBox('track-be', -2.55, -0.1, 2.05, 4.2, 0.72, 1.45, '#14b8a6'));
+    add('track-be', makeBox('track-be', 2.55, -0.1, 2.05, 4.2, 0.72, 1.45, '#f59e0b'));
+    // Bridge pillars on be track (showing direct lift/not)
+    add('track-be', makeBox('track-be', -3.6, 0.55, 2.05, 0.75, 0.6, 0.9, '#0d9488'));
+    add('track-be', makeBox('track-be', 3.6, 0.55, 2.05, 0.75, 0.6, 0.9, '#d97706'));
+
+    // Central Red Isolation Shield Wall (Z = +0.55)
+    add('shield-wall', makeBox('shield-wall', -2.6, 0.22, 0.55, 4.3, 1.25, 0.22, '#dc2626', 0.85));
+    add('shield-wall', makeBox('shield-wall', 2.6, 0.22, 0.55, 4.3, 1.25, 0.22, '#dc2626', 0.85));
+
+    // L2 Internal Engines (Z = -1.55): 3rd-person gear (left) & irregular core (right)
+    add('core-3rd', makePrism('core-3rd', -2.4, 0.45, -1.55, 1.05, 1.15, 8, '#0284c7'));
+    add('core-3rd', makePrism('core-3rd', -2.4, 1.12, -1.55, 0.55, 0.3, 8, '#38bdf8'));
+
+    add('core-irreg', makePrism('core-irreg', 2.4, 0.45, -1.55, 1.05, 1.15, 6, '#ea580c'));
+    add('core-irreg', makePrism('core-irreg', 2.4, 1.12, -1.55, 0.55, 0.3, 6, '#fdba74'));
+
+    // L2/L3 Action Verb Dedicated Lane (Z = -1.55): always-visible indigo track bed + cutaway-able outer cabin shell
+    add('shell-cabin', makeBox('shell-cabin', -2.4, -0.22, -1.55, 4.1, 0.48, 2.75, '#4f46e5', 0.92, '#3730a3'));
+    add('shell-cabin', makeBox('shell-cabin', 2.4, -0.22, -1.55, 4.1, 0.48, 2.75, '#4f46e5', 0.92, '#3730a3'));
+    if (!state.cutaway) {
+      add('shell-cabin', makeBox('shell-cabin', -2.4, 0.92, -1.55, 3.85, 1.75, 2.6, '#6366f1', 0.34, '#4338ca'));
+      add('shell-cabin', makeBox('shell-cabin', 2.4, 0.92, -1.55, 3.85, 1.75, 2.6, '#6366f1', 0.34, '#4338ca'));
+    }
+
+    // L4 Top Arch: Auxiliary Verb "Mirror" Arch (Z = -1.55, Y = 2.0..3.6)
+    add('mirror-arch', makeBox('mirror-arch', -3.3, 2.45, -1.55, 0.65, 1.7, 0.85, '#b91c1c'));
+    add('mirror-arch', makeBox('mirror-arch', 3.3, 2.45, -1.55, 0.65, 1.7, 0.85, '#b91c1c'));
+    add('mirror-arch', makeBox('mirror-arch', 0, 3.45, -1.55, 7.3, 0.58, 0.95, '#ef4444'));
+    // Glowing mirror energy curtain inside arch
+    add('mirror-arch', makeBox('mirror-arch', 0, 2.48, -1.55, 5.8, 1.35, 0.12, '#fde047', 0.34, '#f59e0b'));
+
+    // Animated Mechanism Token (if active)
+    if (state.animMode === 'mirror') {
+      const t = state.animT;
+      // Moves from past base (x=3.5, y=-0.3, z=-1.55) -> up through mirror arch (x=0, y=2.55) -> outputs clean base form (x=-3.2, y=2.55)
+      let tx, ty, tz, col;
+      if (t < 0.45) {
+        const k = t / 0.45;
+        tx = 3.4 - k * 3.4;
+        ty = 0.6 + k * 1.9;
+        tz = -1.55;
+        col = '#f97316'; // past "went"
+      } else {
+        const k = (t - 0.45) / 0.55;
+        tx = 0 - k * 3.2;
+        ty = 2.5 - k * 0.25;
+        tz = -1.55;
+        col = '#10b981'; // restored base "go"
+      }
+      const [, oy, oz] = partOffset('mirror-arch');
+      polys.push(...makeBox('__token__', tx, ty + oy * 0.6, tz + oz * 0.6, 0.9, 0.62, 0.62, col, 0.98, '#ffffff'));
+    } else if (state.animMode === 'be') {
+      const t = state.animT;
+      // Moves along front be track (z=+2.05) smoothly from right (was/were) lifting up directly without crossing red shield
+      const tx = 3.4 - t * 6.8;
+      const ty = 0.72 + Math.sin(t * Math.PI) * 0.95;
+      const [, oy, oz] = partOffset('track-be');
+      polys.push(...makeBox('__token__', tx, ty + oy, 2.05 + oz, 0.95, 0.62, 0.62, '#0ea5e9', 0.98, '#ffffff'));
+    }
+
+    return polys;
+  }
+
+  /* =====================================================================
+   * 4. 3D PROJECTION, LIGHTING & RENDER LOOP
+   * ===================================================================== */
+  let lastRenderedPolys = [];
+
+  function projectPoint(p, W, H) {
+    const x0 = p[0] - cam.tx;
+    const y0 = p[1] - cam.ty;
+    const z0 = p[2] - cam.tz;
+
+    const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+    const x1 = x0 * cy - z0 * sy;
+    const z1 = x0 * sy + z0 * cy;
+
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const y2 = y0 * cp - z1 * sp;
+    const z2 = y0 * sp + z1 * cp;
+
+    const zCam = z2 + cam.dist;
+    if (zCam < 0.8) return null;
+    const focal = Math.min(W, H) * 1.12;
+    return {
+      sx: W / 2 + (x1 * focal) / zCam,
+      sy: H / 2 - (y2 * focal) / zCam,
+      z: zCam
+    };
+  }
+
+  function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function shadeColor(hex, intensity, highlight) {
+    let [r, g, b] = hexToRgb(hex);
+    if (highlight) {
+      r = Math.min(255, r * 0.75 + 255 * 0.25 + 28);
+      g = Math.min(255, g * 0.75 + 215 * 0.25 + 18);
+      b = Math.min(255, b * 0.75 + 80 * 0.25);
+    }
+    const f = 0.52 + 0.58 * intensity;
+    return `rgb(${Math.min(255, Math.round(r * f))}, ${Math.min(255, Math.round(g * f))}, ${Math.min(255, Math.round(b * f))})`;
+  }
+
+  function computeNormal(pts) {
+    const [a, b, c] = pts;
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+    const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    const nx = uy * vz - uz * vy;
+    const ny = uz * vx - ux * vz;
+    const nz = ux * vy - uy * vx;
+    const len = Math.hypot(nx, ny, nz) || 1;
+    return [nx / len, ny / len, nz / len];
+  }
+
+  const LIGHT = [0.42, 0.78, 0.46];
+
+  function drawScene() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.max(300, rect.width);
+    const H = Math.max(300, rect.height);
+    if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+    }
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    // Subtle ground reference grid (at y = -1.35)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(100, 116, 139, 0.14)';
+    ctx.lineWidth = 1;
+    for (let g = -6; g <= 6; g += 1.5) {
+      const a1 = projectPoint([g, -1.36, -5], W, H);
+      const a2 = projectPoint([g, -1.36, 5], W, H);
+      if (a1 && a2) { ctx.beginPath(); ctx.moveTo(a1.sx, a1.sy); ctx.lineTo(a2.sx, a2.sy); ctx.stroke(); }
+      const b1 = projectPoint([-6, -1.36, g * 0.8], W, H);
+      const b2 = projectPoint([6, -1.36, g * 0.8], W, H);
+      if (b1 && b2) { ctx.beginPath(); ctx.moveTo(b1.sx, b1.sy); ctx.lineTo(b2.sx, b2.sy); ctx.stroke(); }
+    }
+    ctx.restore();
+
+    // Project and depth-sort polygons
+    const rawPolys = buildScenePolys();
+    const projected = [];
+    for (const poly of rawPolys) {
+      const pts2d = [];
+      let zSum = 0;
+      let valid = true;
+      for (const p of poly.pts) {
+        const pr = projectPoint(p, W, H);
+        if (!pr) { valid = false; break; }
+        pts2d.push(pr);
+        zSum += pr.z;
+      }
+      if (!valid) continue;
+
+      const normal = computeNormal(poly.pts);
+      const dot = Math.abs(normal[0] * LIGHT[0] + normal[1] * LIGHT[1] + normal[2] * LIGHT[2]);
+      projected.push({
+        partId: poly.partId,
+        pts2d,
+        avgZ: zSum / pts2d.length,
+        color: poly.color,
+        opacity: poly.opacity,
+        stroke: poly.stroke,
+        intensity: Math.max(0.15, Math.min(1, dot))
+      });
+    }
+
+    projected.sort((a, b) => b.avgZ - a.avgZ);
+    lastRenderedPolys = projected;
+
+    for (const f of projected) {
+      const isSelected = state.selectedId && f.partId === state.selectedId;
+      const isDimmed = state.selectedId && f.partId !== state.selectedId && f.partId !== '__token__';
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(f.pts2d[0].sx, f.pts2d[0].sy);
+      for (let i = 1; i < f.pts2d.length; i++) ctx.lineTo(f.pts2d[i].sx, f.pts2d[i].sy);
+      ctx.closePath();
+
+      ctx.globalAlpha = isDimmed ? Math.max(0.2, f.opacity * 0.42) : f.opacity;
+      ctx.fillStyle = shadeColor(f.color, f.intensity, isSelected);
+      ctx.fill();
+
+      ctx.lineWidth = isSelected ? 2.2 : 1;
+      ctx.strokeStyle = isSelected ? '#d97706' : (f.stroke || 'rgba(15, 23, 42, 0.18)');
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Draw animated token label
+    if (state.animMode === 'mirror') {
+      const t = state.animT;
+      const [, oy, oz] = partOffset('mirror-arch');
+      const tx = t < 0.45 ? 3.4 - (t / 0.45) * 3.4 : -((t - 0.45) / 0.55) * 3.2;
+      const ty = t < 0.45 ? 0.6 + (t / 0.45) * 1.9 : 2.5 - ((t - 0.45) / 0.55) * 0.25;
+      const pt = projectPoint([tx, ty + 0.72 + oy * 0.6, -1.55 + oz * 0.6], W, H);
+      if (pt) {
+        drawPillLabel(pt.sx, pt.sy, t < 0.45 ? 'went (过去式进入)' : '✨ didn\'t go (还原原形!)', t < 0.45 ? '#ea580c' : '#0f766e', '#ffffff');
+      }
+    } else if (state.animMode === 'be') {
+      const t = state.animT;
+      const [, oy, oz] = partOffset('track-be');
+      const tx = 3.4 - t * 6.8;
+      const ty = 0.72 + Math.sin(t * Math.PI) * 0.95;
+      const pt = projectPoint([tx, ty + 0.72 + oy, 2.05 + oz], W, H);
+      if (pt) {
+        drawPillLabel(pt.sx, pt.sy, 'Were you...? → I was (be 动词专用道直通，不借 did)', '#0284c7', '#ffffff');
+      }
+    }
+
+    // Draw 3D Labels (toggleable, compact on narrow screens + 2D collision avoidance)
+    if (state.showLabels) {
+      const compact = W < 460;
+      const labelAnchors = [
+        { id: 'base-present', pos: [-3.2, -0.55, 2.5], text: compact ? '① 现在' : '① 现在时区' },
+        { id: 'base-past', pos: [3.2, -0.55, 2.5], text: compact ? '② 过去' : '② 过去时区' },
+        { id: 'now-divider', pos: [0, 1.75, 2.2], text: compact ? '③ NOW' : '③ NOW 分界' },
+        { id: 'track-be', pos: [0, 0.45, 2.95], text: compact ? '④ be专用道' : '④ be 动词专用道' },
+        { id: 'shield-wall', pos: [-2.6, 1.05, 0.55], text: compact ? '⑤ 防混墙' : '⑤ 防混用隔离墙' },
+        { id: 'core-3rd', pos: [-2.4, 1.48, -1.55], text: compact ? '⑥ 三单(内)' : '⑥ 三单齿轮(内)' },
+        { id: 'core-irreg', pos: [2.4, 1.48, -1.55], text: compact ? '⑦ 不规则(内)' : '⑦ 不规则核(内)' },
+        { id: 'shell-cabin', pos: [0, state.cutaway ? 0.35 : 1.98, -2.85], text: compact ? (state.cutaway ? '⑧ 动作道(剖切)' : '⑧ 动作词专用道') : (state.cutaway ? '⑧ 动作词专用道（已剖切）' : '⑧ 动作词专用道（实义动词）') },
+        { id: 'mirror-arch', pos: [0, 3.95, -1.55], text: compact ? '⑨ 照妖镜' : '⑨ 助动词“照妖镜”拱门' }
+      ];
+
+      ctx.save();
+      ctx.font = compact
+        ? '600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif'
+        : '600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      const padH = compact ? 12 : 16;
+      const boxH = compact ? 20 : 23;
+      const placed = [];
+
+      // Collect visible labels, prioritize selected label first
+      const items = [];
+      for (const a of labelAnchors) {
+        const pInfo = PART_MAP[a.id];
+        if (pInfo.internal && !state.cutaway && state.explode < 0.25 && state.selectedId !== a.id) continue;
+        const [ox, oy, oz] = partOffset(a.id);
+        const pr = projectPoint([a.pos[0] + ox, a.pos[1] + oy, a.pos[2] + oz], W, H);
+        if (!pr) continue;
+        const w = ctx.measureText(a.text).width + padH;
+        items.push({ id: a.id, text: a.text, ax: pr.sx, ay: pr.sy, x: pr.sx, y: pr.sy, w, h: boxH, sel: state.selectedId === a.id });
+      }
+      items.sort((a, b) => (b.sel - a.sel) || (a.ay - b.ay));
+
+      for (const it of items) {
+        it.x = Math.max(it.w / 2 + 6, Math.min(W - it.w / 2 - 6, it.x));
+        it.y = Math.max(46, Math.min(H - 18, it.y));
+        // Push apart vertically if colliding with any already placed pill
+        for (let iter = 0; iter < 8; iter++) {
+          let hit = false;
+          for (const prev of placed) {
+            const dx = Math.abs(it.x - prev.x);
+            const dy = Math.abs(it.y - prev.y);
+            if (dx < (it.w + prev.w) / 2 + 4 && dy < (it.h + prev.h) / 2 + 3) {
+              const dir = it.y >= prev.y ? 1 : -1;
+              it.y = Math.max(46, Math.min(H - 18, prev.y + dir * ((it.h + prev.h) / 2 + 4)));
+              hit = true;
+            }
+          }
+          if (!hit) break;
+        }
+        placed.push(it);
+      }
+      ctx.restore();
+
+      for (const it of placed) {
+        // Draw subtle leader line if label was nudged away from its anchor
+        if (Math.hypot(it.x - it.ax, it.y - it.ay) > 14) {
+          ctx.save();
+          ctx.strokeStyle = it.sel ? '#d97706' : 'rgba(100,116,139,0.5)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(it.ax, it.ay);
+          ctx.lineTo(it.x, it.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+        const bg = it.sel ? '#fef3c7' : 'rgba(255,255,255,0.93)';
+        const fg = it.sel ? '#92400e' : '#1e293b';
+        drawPillLabel(it.x, it.y, it.text, bg, fg, it.sel ? '#d97706' : '#cbd5e1', compact);
+      }
+    }
+  }
+
+  function drawPillLabel(x, y, text, bg, fg, border, compact = false) {
+    ctx.save();
+    ctx.font = compact
+      ? '600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif'
+      : '600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+    const w = ctx.measureText(text).width + (compact ? 12 : 16);
+    const h = compact ? 20 : 23;
+    const rx = Math.round(x - w / 2);
+    const ry = Math.round(y - h / 2);
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, w, h, 999);
+    ctx.fill();
+    if (border) {
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+    ctx.fillStyle = fg;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x, y + 0.5);
+    ctx.restore();
+  }
+
+  /* =====================================================================
+   * 5. HIT TESTING & MOUSE/TOUCH ORBIT CONTROLS
+   * ===================================================================== */
+  function pointInPoly(px, py, pts) {
+    let inside = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const xi = pts[i].sx, yi = pts[i].sy;
+      const xj = pts[j].sx, yj = pts[j].sy;
+      const intersect = ((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-9) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function hitTest(mx, my) {
+    // Search front-to-back (reverse of painter's order)
+    for (let i = lastRenderedPolys.length - 1; i >= 0; i--) {
+      const f = lastRenderedPolys[i];
+      if (f.partId === '__token__') continue;
+      if (pointInPoly(mx, my, f.pts2d)) return f.partId;
+    }
+    return null;
+  }
+
+  let dragging = false;
+  let moved = false;
+  let lastX = 0, lastY = 0;
+
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true;
+    moved = false;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    targetCam.yaw += dx * 0.0085;
+    targetCam.pitch = Math.max(-0.2, Math.min(1.42, targetCam.pitch + dy * 0.0085));
+  });
+
+  canvas.addEventListener('pointerup', e => {
+    if (!dragging) return;
+    dragging = false;
+    if (!moved) {
+      const r = canvas.getBoundingClientRect();
+      const hit = hitTest(e.clientX - r.left, e.clientY - r.top);
+      if (hit) {
+        stopTour();
+        selectPart(hit, false);
+      }
+    }
+  });
+
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    targetCam.dist = Math.max(8.5, Math.min(24, targetCam.dist + e.deltaY * 0.012));
+  }, { passive: false });
+
+  /* =====================================================================
+   * 6. UI SYNCHRONIZATION, TOUR, CUTAWAY, EXPLODE & RESET
+   * ===================================================================== */
+  function selectPart(id, moveCam = true) {
+    const p = PART_MAP[id];
+    if (!p) return;
+    state.selectedId = id;
+
+    // If user clicks an internal engine in sidebar, auto-enable cutaway so it's immediately visible
+    if (p.internal && !state.cutaway) {
+      setCutaway(true);
+    }
+    if (moveCam && p.cam) {
+      Object.assign(targetCam, p.cam);
+    }
+
+    const st = document.getElementById('dpStatus');
+    st.textContent = p.status;
+    st.className = p.isGap ? 'tag-gap' : 'tag-mention';
+    document.getElementById('dpTitle').textContent = p.name;
+    document.getElementById('dpLayer').textContent = '空间位置：' + p.layer;
+    document.getElementById('dpDesc').innerHTML = p.desc;
+    document.getElementById('dpRel').innerHTML = p.rel;
+    document.getElementById('dpTrap').innerHTML = '<strong>六年级必防陷阱：</strong>' + p.trap;
+
+    document.querySelectorAll('.part-btn').forEach(btn => {
+      btn.classList.toggle('selected', btn.dataset.id === id);
+    });
+  }
+
+  function setCutaway(on) {
+    state.cutaway = on;
+    const btn = document.getElementById('btnCutaway');
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '✂ 已剖切外罩（点击还原）' : '✂ 剖切外罩（看内部引擎）';
+  }
+
+  function setExplode(val01) {
+    state.targetExplode = Math.max(0, Math.min(1, val01));
+    document.getElementById('explodeRange').value = String(Math.round(state.targetExplode * 100));
+    const isExp = state.targetExplode > 0.02;
+    const btn = document.getElementById('btnExplode');
+    btn.classList.toggle('active', isExp);
+    btn.setAttribute('aria-pressed', isExp ? 'true' : 'false');
+    document.getElementById('explodeNotice').classList.toggle('show', isExp);
+  }
+
+  function resetAll() {
+    stopTour();
+    stopAnim();
+    state.selectedId = null;
+    setCutaway(false);
+    setExplode(0);
+    state.showLabels = true;
+    document.getElementById('btnLabels').classList.add('active');
+    document.getElementById('btnLabels').setAttribute('aria-pressed', 'true');
+    Object.assign(targetCam, DEFAULT_CAM);
+
+    document.querySelectorAll('.part-btn').forEach(b => b.classList.remove('selected'));
+    const st = document.getElementById('dpStatus');
+    st.textContent = '★ 已复位';
+    st.className = 'tag-mention';
+    document.getElementById('dpTitle').textContent = '整体装置 · 英语时态双轨解码机';
+    document.getElementById('dpLayer').textContent = '空间位置：4 层嵌套结构已恢复原位';
+    document.getElementById('dpDesc').textContent = '视角、剖切状态与拆解层级均已全部复位。你可以继续拖拽 360° 观察，或点击任意部件探索。';
+    document.getElementById('dpRel').textContent = '推荐操作：点“▶ 5 步聚焦导览”，从整体时间轴一路拆解到内部引擎与照妖镜拱门。';
+    document.getElementById('dpTrap').innerHTML = '<strong>六年级必防陷阱：</strong>“be 动词专用道”与“动作词专用道（实义动词）”绝不混用，助动词后面动词 100% 还原！';
+  }
+
+  // Build Sidebar Part Directory
+  const partListEl = document.getElementById('partList');
+  PARTS.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'part-btn';
+    b.dataset.id = p.id;
+    b.innerHTML = `<strong>${p.short}</strong><span class="p-sub">${p.status}${p.internal ? ' · 内部' : ''}</span>`;
+    b.addEventListener('click', () => {
+      stopTour();
+      selectPart(p.id, true);
+    });
+    partListEl.appendChild(b);
+  });
+
+  // Guided Focus Tour (from whole -> inside -> mirror mechanism)
+  const TOUR = [
+    {
+      partId: 'now-divider',
+      cutaway: false,
+      explode: 0,
+      anim: null,
+      copy: '<strong>导览 1/5（先看整体时间轴）</strong>：中央的 <strong>NOW 分界镜</strong>把装置劈成两半——左边是<strong>一般现在时</strong>（经常/真理），右边是<strong>一般过去时</strong>（已经发生）。拿到题目第一步就是圈时间标志词！'
+    },
+    {
+      partId: 'shield-wall',
+      cutaway: false,
+      explode: 0.25,
+      anim: 'be',
+      copy: '<strong>导览 2/5（为什么要分两条专用道？）</strong>：看中间的<strong>红色隔离墙</strong>！它把 <strong>be 动词专用道</strong>（am/is/are/was/were）和<strong>动作词专用道（实义动词）</strong>完全隔开，所以 <code>Were you at home?</code> 直接走 be 动词专用道，绝不借用 <code>did</code>！'
+    },
+    {
+      partId: 'core-3rd',
+      cutaway: true,
+      explode: 0.55,
+      anim: null,
+      copy: '<strong>导览 3/5（掀开外罩看内部左核）</strong>：外罩已自动剖切！左边藏着<strong>三单变形齿轮</strong>（一般现在时肯定句专用，只有主语是 he/she/it/单数时才给动词加 -s/-es）。'
+    },
+    {
+      partId: 'core-irreg',
+      cutaway: true,
+      explode: 0.55,
+      anim: null,
+      copy: '<strong>导览 4/5（看内部右核：不规则动词库）</strong>：右边藏着<strong>过去式不规则核</strong>。一般过去时肯定句不分三单，但必须先查不规则变化（如 <code>go→went, buy→bought</code>），不是全加 -ed。'
+    },
+    {
+      partId: 'mirror-arch',
+      cutaway: true,
+      explode: 0.35,
+      anim: 'mirror',
+      copy: '<strong>导览 5/5（压轴机制：助动词“照妖镜”！）</strong>：看顶部实时动画！实义动词变否定或疑问时，<code>didn\'t / does / did</code> 启动照妖镜光门，把 <code>went</code> 当场照回原形 <code>go</code>——完美避开六年级第一大陷阱！'
+    }
+  ];
+
+  function renderTourStep() {
+    const t = TOUR[state.tourStep];
+    if (!t) return;
+    document.getElementById('tourStrip').classList.add('show');
+    document.getElementById('tourCopy').innerHTML = t.copy;
+    document.getElementById('tourPrev').disabled = state.tourStep === 0;
+    document.getElementById('tourNext').textContent = state.tourStep === TOUR.length - 1 ? '完成并复位' : '下一步';
+    setCutaway(t.cutaway);
+    setExplode(t.explode);
+    if (t.anim) startAnim(t.anim);
+    else stopAnim();
+    selectPart(t.partId, true);
+  }
+
+  function startTour() {
+    state.tourStep = 0;
+    renderTourStep();
+  }
+  function stopTour() {
+    state.tourStep = -1;
+    document.getElementById('tourStrip').classList.remove('show');
+  }
+
+  function startAnim(mode) {
+    state.animMode = mode;
+    state.animT = 0;
+    const status = document.getElementById('animStatus');
+    if (mode === 'mirror') {
+      status.innerHTML = '<strong>正在演示：</strong>过去式 <code>went</code> 进入 <code>didn\'t</code> 助动词舱 → 穿过顶层照妖镜 → 打回原形 <code>go</code>！';
+    } else if (mode === 'be') {
+      status.innerHTML = '<strong>正在演示：</strong>be 动词 <code>Were you...?</code> 沿 be 动词专用道直接翻转问答，被红盾隔离不进助动词舱！';
+    }
+  }
+  function stopAnim() {
+    state.animMode = null;
+    document.getElementById('animStatus').textContent = '机制演示待命：点击按钮观看动词令牌如何穿过对应赛道。';
+  }
+
+  // Bind Toolbar Events
+  document.getElementById('btnCutaway').addEventListener('click', () => setCutaway(!state.cutaway));
+  document.getElementById('btnExplode').addEventListener('click', () => setExplode(state.targetExplode > 0.1 ? 0 : 0.75));
+  document.getElementById('explodeRange').addEventListener('input', e => setExplode(Number(e.target.value) / 100));
+  document.getElementById('btnQuickReassemble').addEventListener('click', () => setExplode(0));
+  document.getElementById('btnLabels').addEventListener('click', e => {
+    state.showLabels = !state.showLabels;
+    e.currentTarget.classList.toggle('active', state.showLabels);
+    e.currentTarget.setAttribute('aria-pressed', state.showLabels ? 'true' : 'false');
+  });
+  document.getElementById('btnZoomIn').addEventListener('click', () => {
+    targetCam.dist = Math.max(8.5, targetCam.dist - 2.0);
+  });
+  document.getElementById('btnZoomOut').addEventListener('click', () => {
+    targetCam.dist = Math.min(24, targetCam.dist + 2.0);
+  });
+  document.querySelectorAll('.cam-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = CAM_PRESETS[btn.dataset.cam];
+      if (!p) return;
+      if (btn.dataset.cam === 'inside') setCutaway(true);
+      Object.assign(targetCam, p);
+    });
+  });
+
+  document.getElementById('btnTour').addEventListener('click', startTour);
+  document.getElementById('tourPrev').addEventListener('click', () => {
+    if (state.tourStep > 0) { state.tourStep--; renderTourStep(); }
+  });
+  document.getElementById('tourNext').addEventListener('click', () => {
+    if (state.tourStep < TOUR.length - 1) { state.tourStep++; renderTourStep(); }
+    else resetAll();
+  });
+  document.getElementById('tourExit').addEventListener('click', stopTour);
+  document.getElementById('btnReset').addEventListener('click', resetAll);
+
+  document.getElementById('btnAnimMirror').addEventListener('click', () => {
+    setCutaway(true);
+    Object.assign(targetCam, { yaw: -0.35, pitch: 0.34, dist: 15.2, tx: 0, ty: 1.5, tz: -1.0 });
+    startAnim('mirror');
+  });
+  document.getElementById('btnAnimBe').addEventListener('click', () => {
+    Object.assign(targetCam, { yaw: -0.18, pitch: 0.38, dist: 15.0, tx: 0, ty: 0.4, tz: 1.5 });
+    startAnim('be');
+  });
+  document.getElementById('btnAnimStop').addEventListener('click', stopAnim);
+
+  /* =====================================================================
+   * 7. ANIMATION TICK
+   * ===================================================================== */
+  let lastTime = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+
+    // Smooth camera & explode interpolation
+    const k = Math.min(1, dt * 8.5);
+    cam.yaw += (targetCam.yaw - cam.yaw) * k;
+    cam.pitch += (targetCam.pitch - cam.pitch) * k;
+    cam.dist += (targetCam.dist - cam.dist) * k;
+    cam.tx += (targetCam.tx - cam.tx) * k;
+    cam.ty += (targetCam.ty - cam.ty) * k;
+    cam.tz += (targetCam.tz - cam.tz) * k;
+    state.explode += (state.targetExplode - state.explode) * k;
+
+    if (state.animMode) {
+      state.animT = (state.animT + dt * 0.24) % 1;
+    }
+
+    drawScene();
+    requestAnimationFrame(tick);
+  }
+
+  // Hide loading overlay & start
+  loadingOverlay.style.display = 'none';
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
